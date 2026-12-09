@@ -7,8 +7,10 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build",
     "deploy": "npm run check && gh-pages --dist out --branch gh-pages --dotfiles --message \"公式サイトを公開する\""
   },
   "dependencies": {
@@ -17,6 +19,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@tailwindcss/turbopack": "~4.3.5",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -25,6 +28,9 @@
     "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-boundaries": "^7.4.5",
     "gh-pages": "^6.3.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "~4.3.5",
     "typescript": "^5.9.3"
   }
 }

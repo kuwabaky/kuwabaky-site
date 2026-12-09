@@ -1,6 +1,6 @@
 # kuwabaky.com
 
-公式サイト。Next.js（App Router）を静的に書き出し（`output: 'export'`）、GitHub Pages で配る。クライアントコンポーネント（`"use client"`）は使わない。
+公式サイト。Next.js（App Router）を静的に書き出し（`output: 'export'`）、GitHub Pages で配る。見た目は Tailwind CSS v4。クライアントコンポーネント（`"use client"`）は、下の shadcn/ui の部品のほかは使わない。
 
 ## 構成の決まり
 
@@ -11,7 +11,11 @@
   - 外へ出す物は `index.ts` からだけ出す。外からは `@/features/<機能>` だけを import する。
   - 機能から別の機能を import しない。2つ以上で使う物は `src/shared/` に移す。
 - `src/shared/`: 2つ以上の場所で使う物だけ（サイトの設定 `site.ts`、メタデータ、SNS のリンク `sns.ts`、共通の型、`ui/` の小さな部品）。shared から機能は import しない。
-- 見た目は `src/app/globals.css` の1枚。クラス名とセレクタは、移す前の `index.html` と同じに保つ。
+- 見た目は、各部品の `className` に Tailwind のユーティリティで書く。形と見た目を同じファイルに置く。
+  - `src/app/globals.css` に置くのは、`@import "tailwindcss"`、`@theme`（色、文字の組み合わせ、よく使う大きさ）、body の土台と `::selection`、ユーティリティで書けない物だけ。
+  - clamp などの長い値は、`@theme` に名前を付けて置き、部品では名前で使う（例: `pt-page-top`、`text-lead`）。
+  - スマホの幅は `mobile:`（`max-width: 560px`）。`hover:` はタッチの端末でも効く形に直してある。
+  - クラスの並びは Prettier（prettier-plugin-tailwindcss）がそろえる。`npm run format` で直す。
 - 境界は ESLint（eslint-plugin-boundaries）が止める。`src/` の下に、上の3つのどこにも入らないファイルを置くのも止まる。
 
 ## 足す物ごとの置き場所
@@ -20,11 +24,13 @@
 - 新しいアプリの行: `src/features/apps/apps.data.ts` に1行足し、アイコン（132px の PNG）を `public/icons/` に置く。
 - 新しい SNS: `src/shared/sns.ts` に1行足す。フッターと JSON-LD の sameAs に両方出る。アイコンは Simple Icons などの SVG のパスを写さず、ファイルから読み出して入れる。
 - 技術スタック: `src/features/tech-stack/tech-stack.data.ts`。
+- 新しい色や大きさ: `src/app/globals.css` の `@theme` に名前を付けて足す。
+- 入力欄やダイアログなど、動く部品: shadcn/ui を使う（今は入れていない）。置き場は `src/shared/ui`。入れるときは `npx shadcn@latest init` で作る `components.json` の `aliases` を、`ui` は `@/shared/ui`、`utils` は `@/shared/lib/utils` に向ける。shadcn/ui の部品は `"use client"` を含むので、その部品に限って使ってよい。
 
 ## 確かめ方
 
-1. `npm run check`（lint、型、build）が通る。
-2. 見た目を変えない直しでは、画面を比べる。直す前と後の `out/` を手元の http サーバーで配り、headless Chrome で PC の幅（1440、ページ全体）とスマホの幅（390。窓は 500px より狭くならないので、幅 390px の iframe に入れて撮る）を撮り、ImageMagick の `compare -metric AE` で違う画素が 0 かを見る。
+1. `npm run check`（整形、lint、型、build）が通る。整形で止まったら `npm run format`。
+2. 見た目を変えない直しでは、画面を比べる。直す前と後の `out/` を手元の http サーバーで配り、headless Chrome で PC の幅（1440、ページ全体）とスマホの幅（390。窓は 500px より狭くならないので、幅 390px の iframe に入れて撮る）を撮り、ImageMagick の `compare -metric AE` で違う画素が 0 かを見る。hover で動く所（行、技術スタック、SNS、フッターの写真）は、乗せた状態も撮って比べる。
 
 <!-- BEGIN:nextjs-agent-rules -->
 

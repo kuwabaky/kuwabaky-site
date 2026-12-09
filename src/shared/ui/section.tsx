@@ -9,8 +9,13 @@ type Props = {
 
 export function Section({ id, title, children }: Props) {
   return (
-    <section aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
+    <section aria-labelledby={id} className="mb-24">
+      <h2
+        id={id}
+        className="border-b border-line pb-4 text-meta font-medium tracking-heading text-sub"
+      >
+        {title}
+      </h2>
       {children}
     </section>
   );

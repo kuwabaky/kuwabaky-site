@@ -1,23 +1,14 @@
-import Link from "next/link";
+import { Lead } from "@/shared/ui/lead";
+import { LinkRows } from "@/shared/ui/link-rows";
 
-import { GoArrow } from "@/shared/ui/go-arrow";
+const rows = [{ title: "トップへ戻る", label: "kuwabaky.com", href: "/" }] as const;
 
-/** 404 の中身。トップと同じ部品の見た目で、一文とトップへの導線だけを置く。 */
+/** 404 の中身。トップと同じ部品で、一文とトップへの導線だけを置く。 */
 export function NotFoundPage() {
   return (
     <main>
-      <h1 className="lead">
-        <span>ページが見つかりません。</span>
-      </h1>
-      <ul className="rows">
-        <li>
-          <Link href="/">
-            <span className="name">トップへ戻る</span>
-            <span className="desc">kuwabaky.com</span>
-            <GoArrow />
-          </Link>
-        </li>
-      </ul>
+      <Lead lines={["ページが見つかりません。"]} />
+      <LinkRows rows={rows} />
     </main>
   );
 }

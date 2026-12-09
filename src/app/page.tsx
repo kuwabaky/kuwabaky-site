@@ -5,13 +5,14 @@ import { SiteFooter } from "@/features/site-footer";
 import { TechStackSection } from "@/features/tech-stack";
 import { homeMetadata } from "@/shared/metadata";
 import { PersonJsonLd } from "@/shared/structured-data";
+import { PageShell } from "@/shared/ui/page-shell";
 
 export const metadata = homeMetadata;
 
 export default function HomePage() {
   return (
     <>
-      <div className="wrap">
+      <PageShell>
         <main>
           <Hero />
           <AppsSection />
@@ -19,7 +20,7 @@ export default function HomePage() {
           <ContactSection />
         </main>
         <SiteFooter />
-      </div>
+      </PageShell>
       <PersonJsonLd />
     </>
   );

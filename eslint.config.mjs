@@ -35,7 +35,10 @@ const eslintConfig = defineConfig([
             // react、next などの外のパッケージ
             { allow: { to: { origin: "external" } } },
             // 機能と app は shared を読める
-            { from: { element: { types: ["app", "feature"] } }, allow: { to: { element: { type: "shared" } } } },
+            {
+              from: { element: { types: ["app", "feature"] } },
+              allow: { to: { element: { type: "shared" } } },
+            },
             // app は機能を index.ts からだけ読む
             {
               from: { element: { type: "app" } },

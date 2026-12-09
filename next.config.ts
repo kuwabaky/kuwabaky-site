@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   // canonical などの URL を https://kuwabaky.com/ の形にそろえる。
   trailingSlash: true,
   reactStrictMode: true,
+  // Tailwind CSS v4 を Turbopack の loader で通す（Next.js 16.5 の手引きの既定の形）。
+  turbopack: {
+    rules: {
+      "*.css": { loaders: ["@tailwindcss/turbopack"] },
+    },
+  },
 };
 
 export default nextConfig;
