@@ -1,0 +1,8 @@
+:HL["/_next/static/chunks/3d210d20-4our.css","style"]
+:HL["/icons/gyoreki.png","image"]
+:HL["/icons/wakusei.png","image"]
+:HL["/icons/hitoji.png","image"]
+:HL["/icons/matome.png","image"]
+:HL["/icons/me.png","image"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"7tfPt-C10TYnJpQgKyDTG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
