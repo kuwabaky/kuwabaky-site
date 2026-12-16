@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { snsLinks } from "@/shared/sns";
 import { SvgIcon } from "@/shared/ui/svg-icon";
 
@@ -24,6 +26,13 @@ export function SiteFooter() {
             </li>
           ))}
         </ul>
+        <Link
+          className="inline-flex min-h-11 items-center text-meta underline underline-offset-4 hover:text-ink"
+          href="/privacy/"
+          prefetch={false}
+        >
+          プライバシーポリシー
+        </Link>
         <div className="flex items-center gap-3">
           <img
             src={footer.avatar}
