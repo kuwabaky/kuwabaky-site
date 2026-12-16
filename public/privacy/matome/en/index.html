@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy policy | Timeguard</title>
+<style>body{margin:0 auto;max-width:46rem;padding:36px 22px 72px;color:#1d1d1f;background:#fff;font:1.0625rem/1.8 system-ui;overflow-wrap:anywhere}nav{display:flex;justify-content:space-between;gap:1rem}h1{font-size:1.9rem;line-height:1.36}h2{font-size:1.38rem;margin-top:2em}h3{font-size:1.14rem}table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{border-bottom:1px solid #e7e7ee;text-align:left;vertical-align:top;padding:9px}th:first-child{width:28%}ul,ol{padding-inline-start:1.4em}a{color:#175ba0;text-underline-offset:4px}code{white-space:pre-wrap}@media(prefers-color-scheme:dark){body{background:#161618;color:#f9f9fb}a{color:#9cd7ff}}</style></head><body><nav><a href="/privacy/">Privacy policies</a><a href="../">日本語</a></nav><main><h1 id="privacy-policy-timeguard">Privacy Policy (Timeguard)</h1>
+<p>Last updated: 2026-11-04</p>
+<p>This document is the privacy policy for Timeguard (a "time-defense" tool against link-aggregator sites, hereafter "the App"). It is intended for use in the App Store submission's "Privacy Policy URL" field and as supporting evidence for the "App Privacy" (privacy nutrition label) declaration.</p>
+<blockquote>
+<p><strong>Scope note</strong>: This policy is written based on the behavior of the currently implemented browser extension (<code>apps/extension/</code>, verified to run on Chromium). This extension is designed so that its detection engine and data-handling policy carry over unchanged to the iOS version (Phase 3, planned to be converted into a Safari Web Extension — see "Notes for iOS porting" in <code>apps/extension/README.md</code>). This policy is prepared on the assumption that the iOS version will maintain the same data policy. If the completed iOS implementation differs in behavior, this policy will be revised accordingly.</p>
+</blockquote>
+<hr />
+<h2 id="1-summary">1. Summary</h2>
+<p><strong>The App does not transmit any user data to an external server.</strong> No account registration or login is required, and the App does not embed any advertising, analytics, crash-reporting, or tracking SDKs. All information the App records is stored only in on-device storage (the browser extension's local storage, or the equivalent on-device storage on iOS), and no third party — including the developer — can view it.</p>
+<p>The only network communication the App (iOS / macOS version) initiates on its own is <strong>downloading a publicly available block list (the list of sites to block), read-only</strong>. No information about the user is sent in this communication (Section 3).</p>
+<h2 id="2-information-the-app-records">2. Information the App records</h2>
+<p>The App records only the following five kinds of information. <strong>None of them include the full URL, browsing history, or personal information such as a name or email address.</strong></p>
+<h3 id="21-judgment-events-block--one-cushion-warning">2.1 Judgment events (block / one-cushion warning)</h3>
+<ul>
+<li>Only the <strong>hostname (e.g. <code>example.com</code>) + event type (block or one-cushion warning shown) + timestamp</strong> are recorded. The path, query string, page title, and page content are never recorded.</li>
+<li><strong>Normal browsing (pages not judged to be link-aggregator sites) is never recorded.</strong> A record is only created when the App intervenes (blocks the page, or shows the one-cushion warning screen). As a result, the App's local records do not amount to a general browsing history.</li>
+<li>Record counts are capped (500 entries); once the cap is reached, the oldest records are discarded automatically.</li>
+</ul>
+<h3 id="22-one-cushion-choice-events">2.2 One-cushion choice events</h3>
+<ul>
+<li>When the user chooses "Close" or "Block" on the one-cushion warning screen, a separate record of <strong>hostname + the choice made + timestamp</strong> is kept (used to compute the "time protected this week" statistic). This is distinct from the judgment event in 2.1 and contains nothing beyond which button was chosen (no page content, etc.).</li>
+<li>This record type is likewise capped (500 entries); once the cap is reached, the oldest records are discarded automatically.</li>
+</ul>
+<h3 id="23-sites-the-user-has-personally-blocked-personal-block-list">2.3 Sites the user has personally blocked (personal block list)</h3>
+<ul>
+<li>When the user chooses "Block" on the one-cushion warning screen, that hostname is added to a "personal block list."</li>
+<li>Only the following fields are stored: <strong>hostname / display name (optionally entered by the user; empty by default) / date added / scheduled unblock time.</strong></li>
+<li>This list initially shows only a count; viewing its contents (hostnames) requires unlocking with the storage-code mechanism described in 2.4.</li>
+</ul>
+<h3 id="24-the-personal-block-lists-storage-code-lock">2.4 The personal block list's "storage code" lock</h3>
+<ul>
+<li>Viewing or removing entries from the personal block list requires verification against a 6-digit numeric code generated during first-time setup (an intentional friction to prevent accidental or impulsive self-unblocking; see the design notes in <code>apps/extension/src/list-lock.ts</code>).</li>
+<li>At setup time, the App generates five 6-digit codes and shows them to the user once; <strong>only one of them is treated as correct</strong>. <strong>Only a salt (random value) and a SHA-256 hash derived from the correct code are stored.</strong> Neither the raw correct code nor the four dummy codes are ever stored, transmitted, or logged. The original code cannot be recovered from the stored salt+hash.</li>
+<li>For a reset request (re-issuing codes after losing them), only a timestamp indicating "reset becomes available 48 hours after the request" is stored.</li>
+</ul>
+<h3 id="25-install-date">2.5 Install date</h3>
+<ul>
+<li>The App records, once, the date and time it was first launched (recorded but not read by the current code — reserved for future migration logic). This is not information that identifies the user — it is a single timestamp.</li>
+</ul>
+<h2 id="3-where-and-how-data-is-stored">3. Where and how data is stored</h2>
+<ul>
+<li>All data is stored <strong>only in on-device local storage</strong> (equivalent to the browser extension's <code>chrome.storage.local</code>, or the equivalent on-device storage on iOS).</li>
+<li><strong>The App never transmits user data over the network.</strong> The extension's (detection engine's) source code contains no outbound network calls (e.g. <code>fetch</code> / <code>XMLHttpRequest</code>); the domain list used for the one-cushion detection is embedded into the extension at build time.</li>
+<li><strong>Block list download (iOS / macOS app only)</strong>: to keep the list of sites used by the Safari content blocker up to date without waiting for an App Store update, the app downloads a publicly available block list.
+<ul>
+<li>The destination is GitHub (<code>gist.githubusercontent.com</code>). The app fetches a single public file that anyone can view, read-only (HTTP GET).</li>
+<li><strong>No information about the user (identifiers, browsing history, block history, statistics, personal block list, purchase status, etc.) is ever sent.</strong> No custom headers or identifiers are attached. The only values sent are the standard conditional-request values used to check whether the file has changed (the <code>ETag</code> / <code>Last-Modified</code> values the server returned last time, echoed back as-is). The connection uses no cookies and no cache.</li>
+<li>The download runs only when the app is opened (if at least 6 hours have passed since the last check) and during background refresh opportunities that iOS grants the app (roughly 12 hours or more apart).</li>
+<li>By the nature of internet communication, the device's IP address and standard information added by the OS (such as the User-Agent) may reach GitHub. These are handled under GitHub's privacy statement; the developer does not receive them or link them to the user.</li>
+<li>Only a downloaded list that passes validation is stored on the device (in the area shared by the app and its content blocker). If the download fails or the list does not pass validation, the list bundled with the app is used as-is.</li>
+</ul></li>
+<li>Accordingly, no third party — including the developer — can access the user's browsing content, block history, or the contents of the personal block list.</li>
+</ul>
+<h2 id="4-sharing-with-third-parties">4. Sharing with third parties</h2>
+<p>None. The App embeds no advertising SDK, no analytics SDK, no crash-reporting tool, and no third-party tracker. User data is never shared with or sold to any third party.</p>
+<h2 id="5-accounts-and-login">5. Accounts and login</h2>
+<p>Not required. The App never requires account registration, login, or an email address.</p>
+<h2 id="6-permissions-the-app-requests">6. Permissions the App requests</h2>
+<p>The browser extension build (<code>apps/extension/manifest.json</code>) requests only <strong>two</strong> permissions:</p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>storage</code></td>
+<td>To store the records described in Section 2 in local storage</td>
+</tr>
+<tr>
+<td><code>webNavigation</code></td>
+<td>To detect the start of page navigations, so that a visit blocked by the Safari content blocker before the page loads is still counted toward "time protected". <strong>The destination URL is only matched in place; what is stored remains the hostname and verdict only</strong> (the recording scope in Section 2 is unchanged)</td>
+</tr>
+</tbody>
+</table>
+<p>Reading the URL and content of the page being viewed does not use a permission-gated API such as <code>activeTab</code>. Instead, a <strong>content script</strong> (declared under <code>content_scripts</code> in <code>apps/extension/manifest.json</code>) is automatically injected into every page and reads <code>window.location.href</code> and the page's DOM directly from within the page's own execution context. Under this design, the URL and page content are only ever consulted in place for the purpose of judgment; <strong>no information beyond what is listed in Section 2 is ever stored or transmitted, except when the App actually intervenes (a block or a one-cushion warning).</strong></p>
+<p><strong>The <code>tabs</code> permission (a broad permission that would allow reading the URLs of all open tabs) is also deliberately not requested,</strong> as it would conflict with the hostname-only recording design described in 2.1. The App requests no permission beyond what its features actually require.</p>
+<h2 id="7-data-deletion">7. Data deletion</h2>
+<ul>
+<li>Judgment events and one-cushion choice events are automatically pruned (oldest first) once the 500-entry cap is reached.</li>
+<li>Personal block list entries can be individually removed by the user after unlocking with the storage code (removal is finalized after a 24-hour delay, by design, to prevent accidental self-unblocking).</li>
+<li>Uninstalling the App (browser extension or iOS app) deletes all data stored on the device, including judgment events, the personal block list, and the storage code's salt+hash. Because the App holds no data on any external server, as described above, there is no separate "delete my data from the server" request the user needs to make beyond uninstalling the App.</li>
+</ul>
+<h2 id="8-childrens-privacy">8. Children's privacy</h2>
+<p>The App does not target data collection at any specific age group and does not collect personal information such as a name, date of birth, or contact details.</p>
+<h2 id="9-changes-to-this-policy">9. Changes to this policy</h2>
+<p>If a future feature addition or change alters how data is handled, this document will be updated and the "Last updated" date at the top will be revised. It is this project's policy never to describe behavior that diverges from the actual source code (consistent with the fact-based approach in Section 5 of <code>CLAUDE.md</code>'s false-positive policy).</p>
+<h2 id="10-contact">10. Contact</h2>
+<p>Questions about this policy or privacy can be directed to either of the following:</p>
+<ul>
+<li>GitHub Issues: <a href="https://github.com/kuwabaky/matome-blocker/issues">https://github.com/kuwabaky/matome-blocker/issues</a></li>
+<li>Email: <a href="mailto:support@kuwabaky.com">support@kuwabaky.com</a></li>
+</ul>
+<hr />
+<h2 id="appendix-approach-to-the-app-store-app-privacy-label">Appendix: Approach to the App Store "App Privacy" label</h2>
+<p>Under Apple's "App Privacy" (privacy nutrition label) framework, "data collection" refers to <strong>transmitting user data, linked to the user, to a destination outside the app</strong> (per the definition used in <a href="https://developer.apple.com/app-store/app-privacy-details/">Apple's App Privacy Details</a>). As described in Section 3, the only network communication the App initiates on its own is a read-only download of a public block list, which sends no information about the user, and all recorded information stays on-device. This is the basis on which the App Store Connect "App Privacy" declaration can select <strong>"Data Not Collected."</strong></p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>The App's actual behavior</th>
+<th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is data transmitted outside the App (to a server or third-party SDK)?</td>
+<td>No — the only communication is a GET of a public list, containing no user information</td>
+<td>Not "collection"</td>
+</tr>
+<tr>
+<td>Are any third-party analytics or advertising SDKs embedded?</td>
+<td>No</td>
+<td>Not "collection"</td>
+</tr>
+<tr>
+<td>Does the App perform "tracking" as Apple defines it (cross-app/cross-site identification)?</td>
+<td>No — no identifier is ever generated or transmitted for this purpose</td>
+<td>No tracking</td>
+</tr>
+<tr>
+<td>Does the App retain an account ID, email address, or other identifier linked to the user?</td>
+<td>No — the App has no account feature at all</td>
+<td>No such data</td>
+</tr>
+</tbody>
+</table>
+<p><strong>About the block list download</strong>: the IP address and similar information that may reach the destination (GitHub) during this download are an unavoidable by-product of internet communication. The developer does not receive them and does not use them to identify users, for app functionality, analytics, or advertising. Under Apple's definition, "collection" means the developer (or its partners) obtaining and retaining data, so this incidental information from fetching a public file is judged not to constitute "collection" (and no third-party SDK is embedded).</p>
+<p><strong>Note for the declaration</strong>: "Data Not Collected" does not mean "the App handles no data at all" — it means "the App collects nothing that leaves the device." The on-device records of hostnames and timestamps described in Section 2 do exist as an implementation detail, so when completing the App Store Connect form, state explicitly that processing is on-device only with no outbound transmission, and keep this document available to provide to App Review if questioned.</p>
+</main></body></html>

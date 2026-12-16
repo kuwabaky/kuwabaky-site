@@ -32,3 +32,9 @@ GitHub Pages が `gh-pages` のブランチの直下を配る。`npm run deploy`
 | 部品の見た目                       | その部品の `className`（Tailwind のユーティリティ）            |
 
 構成の決まりは [AGENTS.md](AGENTS.md)。
+
+## アプリのプライバシーポリシー
+
+[目次](https://kuwabaky.com/privacy/) の一覧は `src/features/privacy-directory/privacy-directory.data.ts`。公開済みアプリの日本語と英語は `public/privacy/<アプリ>/` で管理する。旧版の連絡先にはアプリの公式窓口を使う。既存の配布版やストアの旧リンクは、次の更新まで到達できる状態を維持する。
+
+[生活ツールの共通本文](https://kuwabaky.com/apps/privacy/) は `src/features/app-privacy/app-privacy.tsx` に1つだけ置き、対応機能や対象アプリを `app-privacy.data.ts` で管理する。新機能でデータの扱いが変わるときは、該当箇所とストアの回答を同時に見直す。
