@@ -45,7 +45,15 @@ function AppList({ group }: { group: AppGroup }) {
             id={slug}
             className="scroll-mt-8 border-b border-line py-3.5 target:-mx-3 target:bg-mark/15 target:px-3"
           >
-            <div className="grid grid-cols-[1fr_auto] items-center gap-x-3">
+            <div className="grid grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-x-3 mobile:gap-x-2">
+              <img
+                src={`/icons/mvp/${slug}.svg`}
+                alt=""
+                width={44}
+                height={44}
+                loading="lazy"
+                className="block size-11 rounded-icon shadow-icon"
+              />
               <div>
                 <h4 className="leading-stack font-medium">{name}</h4>
                 <div className="mt-0.5 flex flex-wrap gap-x-3 text-note text-sub">
