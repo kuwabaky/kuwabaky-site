@@ -31,6 +31,14 @@ export const policies: readonly PolicyEntry[] = [
     englishHref: "/privacy/matome/en/",
   },
   {
+    name: "X フォロー中だけ",
+    icon: "/icons/x-following-only.png",
+    href: "/privacy/x-following-only/",
+    label: "Following Only for X",
+    labelLanguage: "en",
+    englishHref: "/privacy/x-following-only/en/",
+  },
+  {
     name: "その他の生活ツール",
     label: "電卓、買い物、料理、写真などのアプリ一覧",
     href: "/apps/privacy/",
