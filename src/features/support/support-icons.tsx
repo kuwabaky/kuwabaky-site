@@ -71,7 +71,12 @@ export function CoffeeCup() {
         />
         <path d="M24 94v13m-6-6.5h12m170-42v10m-5-5h10" stroke="#378674" strokeWidth="3" />
       </g>
-      <image href="/icons/x-following-only.png" x="73" y="88" width="70" height="70" />
+      <svg x="72" y="89" width="72" height="72" viewBox="0 0 120 120">
+        <clipPath id="support-shrimp">
+          <path d="M21 50 C33 27 62 11 84 20 C107 28 123 59 110 79 C94 107 39 111 20 81 C3 92 -1 77 10 66 C-1 54 5 39 21 50Z" />
+        </clipPath>
+        <image href="/icons/me.png" width="120" height="120" clipPath="url(#support-shrimp)" />
+      </svg>
     </svg>
   );
 }
