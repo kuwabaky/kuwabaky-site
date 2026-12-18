@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/1-7_688-5zrvu.css","style"]
+:HL["/_next/static/css/e32c83fe32b378a2.css","style"]
 :HL["/icons/gyoreki.png","image"]
 :HL["/icons/wakusei.png","image"]
 :HL["/icons/hitoji.png","image"]
@@ -7,4 +7,4 @@
 :HL["/icons/me.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"privacy","h":96,"c":"$Q2"}]]
-0:{"b":"d3UN2MNwyfhLTntYAIf-3","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"WdHbE-87ZapdlqjduvSeo","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
