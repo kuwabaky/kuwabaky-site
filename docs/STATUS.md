@@ -1,5 +1,7 @@
 # 公式サイトの現況
 
+2026年12月19日、Firefox、Edge、Safari 向け「Hide For You」の[プライバシーポリシー](../public/privacy/hide-for-you/index.html)と[使い方・サポート](../public/support/hide-for-you/index.html)を日英で追加。Chrome向けの既存URLは維持し、Safari版の設定削除と外部支援リンクの違いを明記。
+
 2026年12月18日、[公式サイトのトップ](../src/app/page.tsx)から[支援欄](https://github.com/kuwabaky/kuwabaky-site/issues/3)を外した。「お問い合わせ」の次はフッター。作品を使った人が設定から直接支援先を選べるよう、note、Ko-fi、Buy Me a Coffee の案内は拡張機能の「開発者を応援」に残す。
 
 日英のプライバシーポリシーでは、開発者サイトへのリンクをトップに変更した。審査中の拡張機能の旧リンクも同じトップを開く。次回の拡張機能の更新時に、開発者サイトの URL からも古いページ内リンクを外す。
