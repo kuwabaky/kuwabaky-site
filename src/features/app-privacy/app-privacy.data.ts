@@ -43,7 +43,7 @@ export const groups: AppGroup[] = [
     id: "shopping",
     title: "買い物・お金",
     apps: [
-      { slug: "lookalike", name: "これと間違えないで", topics: ["photos"] },
+      { slug: "lookalike", name: "おつかいの写真メモ", topics: ["photos"] },
       { slug: "repair", name: "修理の電話で読む画面", topics: ["photos"] },
       { slug: "returns", name: "返品できる最後の休日", topics: ["notifications"] },
       { slug: "cancel", name: "解約リンクに戻る通知", topics: ["notifications", "externalLinks"] },
