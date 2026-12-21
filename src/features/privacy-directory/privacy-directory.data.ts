@@ -31,6 +31,12 @@ export const policies: readonly PolicyEntry[] = [
     englishHref: "/privacy/matome/en/",
   },
   {
+    name: "SoleSpan",
+    label: "Masah Timer",
+    labelLanguage: "en",
+    href: "/privacy/solespan/",
+  },
+  {
     name: "その他の生活ツール",
     label: "電卓、買い物、料理、写真などのアプリ一覧",
     href: "/apps/privacy/",
