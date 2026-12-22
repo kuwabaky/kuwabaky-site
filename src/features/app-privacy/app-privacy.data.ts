@@ -130,7 +130,7 @@ export const groups: AppGroup[] = [
       { slug: "link", name: "リンクの必要な部分を残す", topics: [] },
       { slug: "count", name: "応募フォームの残り文字数", topics: [] },
       { slug: "blanks", name: "投稿で増える空白を見つける", topics: [] },
-      { slug: "tags", name: "タグが上限を超えたら", topics: [] },
+      { slug: "tags", name: "ハッシュタグ整理帳", topics: [] },
       { slug: "snippets", name: "一度使った文だけ片付ける", topics: [] },
       { slug: "sticky", name: "一度見たら消せる付箋", topics: [] },
     ],
