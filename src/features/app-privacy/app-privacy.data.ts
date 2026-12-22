@@ -60,7 +60,7 @@ export const groups: AppGroup[] = [
     title: "料理・家事",
     apps: [
       { slug: "tsuyu", name: "めんつゆを目盛りで量る", topics: [] },
-      { slug: "microwave", name: "レンジの押し方まで表示", topics: [] },
+      { slug: "microwave", name: "電子レンジの時間換算", topics: [] },
       { slug: "scale", name: "ゼロに戻さない調味料計量", topics: [] },
       { slug: "portions", name: "今ある材料で何人分？", topics: [] },
       { slug: "batter", name: "型が違っても同じ深さ", topics: [] },
