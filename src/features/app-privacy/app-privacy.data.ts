@@ -125,7 +125,7 @@ export const groups: AppGroup[] = [
     apps: [
       { slug: "chars", name: "入力欄で拒否される文字を直す", topics: [] },
       { slug: "reply", name: "候補日に○△×を付けて返信", topics: ["calendarFile"] },
-      { slug: "flea", name: "フリマの値下げ返信", topics: [] },
+      { slug: "flea", name: "フリマの値下げ電卓", topics: [] },
       { slug: "ticket", name: "予約番号だけ見せる", topics: [] },
       { slug: "link", name: "リンクの必要な部分を残す", topics: [] },
       { slug: "count", name: "応募フォームの残り文字数", topics: [] },
