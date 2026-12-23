@@ -52,6 +52,89 @@
   --ease-pop: cubic-bezier(0.3, 1.6, 0.5, 1);
   --default-transition-duration: 250ms;
   --default-transition-timing-function: ease;
+
+  /* 魚歴の紹介ページ（/apps/gyoreki/）。アプリの色と、段階の色 */
+  --color-gy-ground: #f0f7f4;
+  --color-gy-ink: #2f4858;
+  --color-gy-sub: #4e6a74;
+  --color-gy-line: #dce9e4;
+  --color-gy-teal: #4fa6a0;
+  --color-gy-link: #2b7570;
+  --color-gy-none: #e6eeea;
+  --color-gy-ate: #cfe6f5;
+  --color-gy-sea: #1b4f7e;
+  /* 銀、金、虹は、上に字を置いても読める明るさにそろえてある */
+  --background-image-gy-silver: linear-gradient(
+    135deg,
+    #bfc8d1 0%,
+    #e4e9ee 28%,
+    #ffffff 50%,
+    #d5dce3 78%,
+    #b4bec8 100%
+  );
+  --background-image-gy-gold: linear-gradient(
+    135deg,
+    #edbe3c 0%,
+    #f6d56b 30%,
+    #fff7d1 52%,
+    #f3cc55 78%,
+    #e3ae2a 100%
+  );
+  --background-image-gy-rainbow: linear-gradient(
+    100deg,
+    #ffa3b3 0%,
+    #ffc78a 18%,
+    #ffeb85 36%,
+    #fffdf2 50%,
+    #a0e8bb 66%,
+    #94c9ff 84%,
+    #c7aaff 100%
+  );
+  --background-image-gy-ocean: linear-gradient(180deg, #2f74a8 0%, #1b4f7e 100%);
+  --font-gy: "Zen Maru Gothic", var(--font-sans);
+  --radius-gy: 20px;
+  --shadow-gy: 0 1px 0 rgba(47, 72, 88, 0.05), 0 14px 32px -18px rgba(47, 72, 88, 0.35);
+  --text-gy-catch: clamp(34px, 9.4vw, 60px);
+  --text-gy-catch--line-height: 1.28;
+  --text-gy-head: clamp(25px, 6.6vw, 38px);
+  --text-gy-head--line-height: 1.4;
+  /* 図鑑の札に色が付く動き（最初の画面で1回だけ） */
+  --animate-gy-veil: gy-veil 0.7s ease-out both;
+  --animate-gy-ink: gy-ink 0.7s ease-out both;
+  --animate-gy-show: gy-show 0.7s ease-out both;
+
+  @keyframes gy-veil {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes gy-show {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes gy-ink {
+    from {
+      filter: grayscale(1) opacity(0.45);
+    }
+    to {
+      filter: grayscale(0) opacity(1);
+    }
+  }
+  @keyframes gy-drift {
+    from {
+      translate: 14% 0;
+    }
+    to {
+      translate: -14% 0;
+    }
+  }
 }
 
 @layer base {
@@ -76,5 +159,30 @@
   ::selection {
     background: var(--color-mark);
     color: var(--color-ink);
+  }
+}
+
+/*
+ * 魚歴の紹介ページ。スクロールで画面に入った魚に色が付き、海の魚が左へ泳ぐ。
+ * スクロールに連動する動きは Tailwind のユーティリティで書けないので、ここに置く。
+ * 対応していないブラウザと、動きを減らす設定では、色の付いた止まった絵になる。
+ */
+@utility gy-tint {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: gy-ink linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 38%;
+    }
+  }
+}
+
+@utility gy-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: gy-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
   }
 }
