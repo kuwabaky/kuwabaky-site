@@ -52,6 +52,62 @@
   --ease-pop: cubic-bezier(0.3, 1.6, 0.5, 1);
   --default-transition-duration: 250ms;
   --default-transition-timing-function: ease;
+
+  /* 魚歴 */
+  --color-gyoreki-paper: #fffbef;
+  --color-gyoreki-ink: #123b53;
+  --color-gyoreki-sea: #084e66;
+  --color-gyoreki-foam: #f0f7f4;
+  --color-gyoreki-teal: #236d6a;
+  --color-gyoreki-sun: #fa6544;
+  --color-gyoreki-pale: #e6eeea;
+  --color-gyoreki-blue: #cfe6f5;
+  --background-image-gyoreki-silver: linear-gradient(
+    135deg,
+    #9aa6b2,
+    #e4e9ee,
+    #fff,
+    #bfc8d1,
+    #8b97a3
+  );
+  --background-image-gyoreki-gold: linear-gradient(
+    135deg,
+    #c9901a,
+    #f6d56b,
+    #fff7d1,
+    #edbe3c,
+    #b98012
+  );
+  --background-image-gyoreki-rainbow: linear-gradient(
+    115deg,
+    #ff7f95,
+    #ffb566,
+    #ffe566,
+    #fffdf2,
+    #7fdda0,
+    #6db6ff,
+    #b28bff
+  );
+  --font-gyoreki:
+    "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif CJK JP", "Noto Serif JP", serif;
+  --text-gyoreki-title: clamp(2.125rem, 10.8vw, 3.75rem);
+  --text-gyoreki-cover: clamp(3rem, 5.15vw, 4rem);
+  --text-gyoreki-heading: clamp(1.5rem, 5.8vw, 2rem);
+  --text-gyoreki-caption: clamp(1.25rem, 5.25vw, 1.625rem);
+  --text-gyoreki-level: clamp(0.75rem, 3.45vw, 0.875rem);
+  --shadow-gyoreki-screen: 0 16px 30px -10px #11455d38, 0 3px 8px #11455d14;
+  --animate-gyoreki-bubbles: gyoreki-bubbles 1.8s ease-out;
+
+  @keyframes gyoreki-bubbles {
+    from {
+      transform: translate(-6px, 18px);
+      opacity: 0;
+    }
+    to {
+      transform: translate(0, 0);
+      opacity: 1;
+    }
+  }
 }
 
 @layer base {
