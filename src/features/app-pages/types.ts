@@ -15,6 +15,8 @@ export type AppPage = {
   summary: string;
   icon: `/icons/${string}.png`;
   screens: readonly { src: `/screens/${string}.webp`; alt: string }[];
+  /** 画面の代わりに見せる図（680×340） */
+  figure?: { src: `/screens/${string}.svg`; alt: string };
   /** 公開中のストアだけを入れる */
   stores: readonly { label: string; href: `https://${string}` }[];
   /** こんなときに（用途） */

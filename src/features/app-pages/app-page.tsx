@@ -29,6 +29,26 @@ function toJsonLd(page: AppPageData) {
   };
 }
 
+/** ストアへ進むボタン。ブラウザごとに分かれるときは、スマホで2つずつ並べる。 */
+function StoreButtons({ page }: { page: AppPageData }) {
+  const layout = page.stores.length > 1 ? "flex flex-wrap mobile:grid mobile:grid-cols-2" : "flex";
+  return (
+    <ul className={`mt-7 gap-3 ${layout}`}>
+      {page.stores.map((store) => (
+        <li key={store.href}>
+          <a
+            href={store.href}
+            aria-label={`${page.name}（${store.label}）`}
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-6 font-medium text-white transition-opacity hover:opacity-80"
+          >
+            {store.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** アプリ1本の紹介ページ。何のアプリか、画面、用途、できること、料金と対応、質問の順に並べる。 */
 export function AppPage({ page }: { page: AppPageData }) {
   return (
@@ -43,25 +63,13 @@ export function AppPage({ page }: { page: AppPageData }) {
         />
         <h1 className="mb-4 text-lead font-medium tracking-label">{page.name}</h1>
         <p className="max-w-about">{page.summary}</p>
-        <ul className="mt-7 flex flex-wrap gap-3">
-          {page.stores.map((store) => (
-            <li key={store.href}>
-              <a
-                href={store.href}
-                aria-label={`${page.name}（${store.label}）`}
-                className="inline-flex min-h-11 items-center rounded-full bg-ink px-6 font-medium text-white transition-opacity hover:opacity-80"
-              >
-                {store.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <StoreButtons page={page} />
       </header>
 
       {page.screens.length > 0 && (
-        <ul className="mb-20 grid grid-cols-3 gap-4 mobile:gap-2">
+        <ul className="mb-20 grid grid-cols-3 gap-4 mobile:-mx-5 mobile:flex mobile:snap-x mobile:snap-mandatory mobile:scroll-px-5 mobile:gap-3 mobile:overflow-x-auto mobile:px-5 mobile:pb-2">
           {page.screens.map((screen) => (
-            <li key={screen.src}>
+            <li key={screen.src} className="mobile:w-[58vw] mobile:shrink-0 mobile:snap-start">
               <img
                 src={screen.src}
                 alt={screen.alt}
@@ -72,6 +80,16 @@ export function AppPage({ page }: { page: AppPageData }) {
             </li>
           ))}
         </ul>
+      )}
+
+      {page.figure && (
+        <img
+          src={page.figure.src}
+          alt={page.figure.alt}
+          width={680}
+          height={340}
+          className="mb-20 block h-auto w-full"
+        />
       )}
 
       <Section id="uses" title="こんなときに">
@@ -115,6 +133,19 @@ export function AppPage({ page }: { page: AppPageData }) {
           </div>
         ))}
       </Section>
+
+      <div className="mb-14 flex flex-col items-center text-center">
+        <img
+          src={page.icon}
+          alt=""
+          width={56}
+          height={56}
+          loading="lazy"
+          className="mb-3 block size-14 rounded-icon shadow-icon"
+        />
+        <p className="font-medium">{page.name}</p>
+        <StoreButtons page={page} />
+      </div>
 
       <p className="mb-16 flex flex-wrap gap-x-6 text-note text-sub">
         {page.privacyHref && (

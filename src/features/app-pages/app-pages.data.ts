@@ -93,7 +93,7 @@ export const appPages: readonly AppPage[] = [
     screens: [
       { src: "/screens/wakusei-1.webp", alt: "わくせいゲームのタイトル画面" },
       { src: "/screens/wakusei-2.webp", alt: "同じ惑星がぶつかって3連鎖したところ" },
-      { src: "/screens/wakusei-3.webp", alt: "中心の星系に向けて次の惑星をねらっているところ" },
+      { src: "/screens/wakusei-3.webp", alt: "太陽が2つ並び、もうすぐ合体するところ" },
     ],
     stores: [{ label: "App Store で入手", href: "https://apps.apple.com/jp/app/id6817854214" }],
     uses: [
@@ -364,20 +364,24 @@ export const appPages: readonly AppPage[] = [
       "Hide For You は、ブラウザで開いた X（旧Twitter）のおすすめタブとトレンドを非表示にする、無料の拡張機能です。Chrome、Edge、Firefox と、iPhone、iPad、Mac の Safari で使えます。",
     icon: "/icons/hide-for-you.png",
     screens: [],
+    figure: {
+      src: "/screens/hide-for-you.svg",
+      alt: "使う前と使ったあとの比較図。おすすめタブとトレンドが消え、フォロー中の投稿と検索欄が残る",
+    },
     stores: [
       {
-        label: "Chrome",
+        label: "Chrome に追加",
         href: "https://chromewebstore.google.com/detail/hide-for-you-and-trends-o/glnnfppoejfekbjpblhbjaoemdolgfmj",
       },
       {
-        label: "Edge",
+        label: "Edge に追加",
         href: "https://microsoftedge.microsoft.com/addons/detail/egmmpbnooahokcdaknmgegjmdkdcomlg",
       },
       {
-        label: "Firefox",
+        label: "Firefox に追加",
         href: "https://addons.mozilla.org/ja/firefox/addon/hide-for-you-and-trends-on-x/",
       },
-      { label: "Safari", href: "https://apps.apple.com/jp/app/id6849443823" },
+      { label: "Safari に追加", href: "https://apps.apple.com/jp/app/id6849443823" },
     ],
     uses: [
       "X でフォロー中の投稿だけを見たい",
