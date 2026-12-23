@@ -1,5 +1,6 @@
 import { AppsSection } from "@/features/apps";
 import { ContactSection } from "@/features/contact";
+import { ExtensionsSection } from "@/features/extensions";
 import { Hero } from "@/features/hero";
 import { SiteFooter } from "@/features/site-footer";
 import { TechStackSection } from "@/features/tech-stack";
@@ -16,6 +17,7 @@ export default function HomePage() {
         <main>
           <Hero />
           <AppsSection />
+          <ExtensionsSection />
           <TechStackSection />
           <ContactSection />
         </main>
