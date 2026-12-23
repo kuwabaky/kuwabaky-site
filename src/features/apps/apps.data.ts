@@ -27,4 +27,10 @@ export const apps: readonly App[] = [
     href: "https://apps.apple.com/jp/app/id6806220167",
     icon: "/icons/matome.png",
   },
+  {
+    name: "マヤ暦カレンダー",
+    description: "今日のKINと紋章が分かる日記とカレンダー",
+    href: "https://apps.apple.com/jp/app/id6842336546",
+    icon: "/icons/maya.png",
+  },
 ];
