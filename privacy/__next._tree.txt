@@ -3,7 +3,8 @@
 :HL["/icons/wakusei.png","image"]
 :HL["/icons/hitoji.png","image"]
 :HL["/icons/matome.png","image"]
+:HL["/icons/x-following-only.png","image"]
 :HL["/icons/me.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"privacy","h":96,"c":"$Q2"}]]
-0:{"b":"Wb7T_MTqTqLahweQJ5ryK","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"l2aLSYeoSfGGyDWWdRmZb","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
