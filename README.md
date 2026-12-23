@@ -23,6 +23,7 @@ GitHub Pages が `gh-pages` のブランチの直下を配る。`npm run deploy`
 | 直す物                             | ファイル                                                       |
 | ---------------------------------- | -------------------------------------------------------------- |
 | アプリの一覧                       | `src/features/apps/apps.data.ts`（アイコンは `public/icons/`） |
+| 生活ツール（70本）の一覧           | `src/features/apps/tools.data.ts`                              |
 | 技術スタック                       | `src/features/tech-stack/tech-stack.data.ts`                   |
 | SNS のリンク（フッターと JSON-LD） | `src/shared/sns.ts`                                            |
 | お問い合わせ                       | `src/features/contact/contact.data.ts`                         |

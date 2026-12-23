@@ -22,6 +22,7 @@
 
 - 新しい機能: `src/features/<機能>/` に部品と `index.ts` を作り、`src/app/page.tsx` に並べる。
 - 新しいアプリの行: `src/features/apps/apps.data.ts` に1行足し、アイコン（132px の PNG）を `public/icons/` に置く。
+- 生活ツール（70本の一覧）: `src/features/apps/tools.data.ts`。App Store で公開されたら、その行に `store` を足す（上の行と、一覧のリンクに出る）。公開前の物には入れない。
 - 新しい SNS: `src/shared/sns.ts` に1行足す。フッターと JSON-LD の sameAs に両方出る。アイコンは Simple Icons などの SVG のパスを写さず、ファイルから読み出して入れる。
 - 技術スタック: `src/features/tech-stack/tech-stack.data.ts`。
 - 新しい色や大きさ: `src/app/globals.css` の `@theme` に名前を付けて足す。
