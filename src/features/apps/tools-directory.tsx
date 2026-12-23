@@ -13,7 +13,8 @@ const tools = toolGroups.flatMap((group) => group.tools);
 const iconOf = (tool: Tool) => `/icons/mvp/${tool.slug}.svg` as const;
 
 const title = "生活ツール";
-const description = "ひとつの用途に絞った小さなアプリです。順次公開しています。";
+const description =
+  "単機能のアプリをたくさん出しているのは、需要調査のためです。どんなアプリが表示され、求められ、ダウンロードや課金につながるのか。自分のアプリとして実際にリリースし、その数字をもとに、伸びたアプリに時間をかけたり、次に作るアプリのヒントにしたりしています。";
 const path = "/apps/";
 
 export const toolsDirectoryMetadata: Metadata = {
@@ -66,7 +67,7 @@ export function ToolsDirectory() {
   return (
     <>
       <Lead lines={[title]} />
-      <p className="mb-12 text-sub mobile:mb-8">{description}</p>
+      <p className="mb-12 max-w-about text-sub mobile:mb-8">{description}</p>
       <Section id="released" title="公開中">
         <ul>
           {tools.map(
