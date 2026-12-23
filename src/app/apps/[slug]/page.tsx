@@ -1,6 +1,12 @@
 import { notFound } from "next/navigation";
 
-import { AppPage, appPageMetadata, appPages } from "@/features/app-pages";
+import {
+  AppPageJsonLd,
+  appPageMetadata,
+  appPages,
+  designs,
+  PlainAppPage,
+} from "@/features/app-pages";
 import { SiteFooter } from "@/features/site-footer";
 import { PageShell } from "@/shared/ui/page-shell";
 
@@ -23,12 +29,27 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function AppIntroPage({ params }: Props) {
   const page = await findPage(params);
+  const Design = designs[page.slug];
+  if (Design) {
+    return (
+      <>
+        <main>
+          <Design page={page} />
+        </main>
+        <div className="mx-auto max-w-page px-6 pt-10 pb-14 mobile:px-5 mobile:pb-12">
+          <SiteFooter />
+        </div>
+        <AppPageJsonLd page={page} />
+      </>
+    );
+  }
   return (
     <PageShell>
       <main>
-        <AppPage page={page} />
+        <PlainAppPage page={page} />
       </main>
       <SiteFooter />
+      <AppPageJsonLd page={page} />
     </PageShell>
   );
 }

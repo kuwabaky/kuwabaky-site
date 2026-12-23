@@ -7,6 +7,10 @@ import { Section } from "@/shared/ui/section";
 import type { AppPage as AppPageData } from "./types";
 
 /** 構造化データ。画面に出している事だけを書く。評価の数は変わるので入れない。 */
+export function AppPageJsonLd({ page }: { page: AppPageData }) {
+  return <JsonLd data={toJsonLd(page)} />;
+}
+
 function toJsonLd(page: AppPageData) {
   const url = `${site.url}/apps/${page.slug}/`;
   return {
@@ -49,8 +53,8 @@ function StoreButtons({ page }: { page: AppPageData }) {
   );
 }
 
-/** アプリ1本の紹介ページ。何のアプリか、画面、用途、できること、料金と対応、質問の順に並べる。 */
-export function AppPage({ page }: { page: AppPageData }) {
+/** デザインを作る前のアプリに使う、共通の紹介ページ。何のアプリか、画面、用途、できること、料金と対応、質問の順に並べる。 */
+export function PlainAppPage({ page }: { page: AppPageData }) {
   return (
     <>
       <header className="mb-14">
@@ -164,7 +168,6 @@ export function AppPage({ page }: { page: AppPageData }) {
           ほかのアプリを見る
         </Link>
       </p>
-      <JsonLd data={toJsonLd(page)} />
     </>
   );
 }
