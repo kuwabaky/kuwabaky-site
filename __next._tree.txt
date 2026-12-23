@@ -1,10 +1,9 @@
-:HL["/_next/static/chunks/2u35j0wu8cmcc.css","style"]
+:HL["/_next/static/chunks/2nywgqqu8j4iz.css","style"]
 :HL["/icons/gyoreki.png","image"]
 :HL["/icons/wakusei.png","image"]
 :HL["/icons/hitoji.png","image"]
 :HL["/icons/matome.png","image"]
-:HL["/icons/mvp/scale.svg","image"]
-:HL["/icons/mvp/bubbles.svg","image"]
+:HL["/icons/maya.png","image"]
 :HL["/icons/me.png","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"My7aAQVg0c7G0iIApW0XW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"_v87OWuQTJpInfjgJ1LJ4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
