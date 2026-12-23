@@ -27,6 +27,7 @@ export const extensions: readonly Extension[] = [
   {
     name: "Hide For You",
     description: "X（旧Twitter）のおすすめタブとトレンドを非表示",
+    href: "/apps/hide-for-you/",
     icon: "/icons/hide-for-you.png",
     stores: [
       {

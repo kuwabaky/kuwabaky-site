@@ -1,0 +1,139 @@
+import Link from "next/link";
+
+import { site } from "@/shared/site";
+import { JsonLd } from "@/shared/structured-data";
+import { Section } from "@/shared/ui/section";
+
+import type { AppPage as AppPageData } from "./types";
+
+/** 構造化データ。画面に出している事だけを書く。評価の数は変わるので入れない。 */
+function toJsonLd(page: AppPageData) {
+  const url = `${site.url}/apps/${page.slug}/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": page.schema.type,
+    name: page.name,
+    ...(page.reading && { alternateName: page.reading }),
+    description: page.summary,
+    url,
+    image: `${site.url}${page.icon}`,
+    ...(page.screens.length > 0 && {
+      screenshot: page.screens.map((screen) => `${site.url}${screen.src}`),
+    }),
+    applicationCategory: page.schema.category,
+    operatingSystem: page.schema.operatingSystem,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "JPY" },
+    installUrl: page.stores.map((store) => store.href),
+    sameAs: page.stores.map((store) => store.href),
+    author: { "@type": "Person", name: site.name, url: `${site.url}/` },
+  };
+}
+
+/** アプリ1本の紹介ページ。何のアプリか、画面、用途、できること、料金と対応、質問の順に並べる。 */
+export function AppPage({ page }: { page: AppPageData }) {
+  return (
+    <>
+      <header className="mb-14">
+        <img
+          src={page.icon}
+          alt=""
+          width={80}
+          height={80}
+          className="mb-6 block size-20 rounded-icon shadow-icon"
+        />
+        <h1 className="mb-4 text-lead font-medium tracking-label">{page.name}</h1>
+        <p className="max-w-about">{page.summary}</p>
+        <ul className="mt-7 flex flex-wrap gap-3">
+          {page.stores.map((store) => (
+            <li key={store.href}>
+              <a
+                href={store.href}
+                aria-label={`${page.name}（${store.label}）`}
+                className="inline-flex min-h-11 items-center rounded-full bg-ink px-6 font-medium text-white transition-opacity hover:opacity-80"
+              >
+                {store.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </header>
+
+      {page.screens.length > 0 && (
+        <ul className="mb-20 grid grid-cols-3 gap-4 mobile:gap-2">
+          {page.screens.map((screen) => (
+            <li key={screen.src}>
+              <img
+                src={screen.src}
+                alt={screen.alt}
+                width={480}
+                height={1043}
+                className="block h-auto w-full rounded-screen shadow-icon"
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <Section id="uses" title="こんなときに">
+        <ul className="list-disc pt-5 pl-5">
+          {page.uses.map((use) => (
+            <li key={use}>{use}</li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="features" title="できること">
+        <dl>
+          {page.features.map((feature) => (
+            <div key={feature.title} className="border-b border-line py-5">
+              <dt className="font-medium">{feature.title}</dt>
+              <dd className="text-sub">{feature.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="facts" title="料金と対応環境">
+        <dl>
+          {page.facts.map((fact) => (
+            <div
+              key={fact.label}
+              className="grid grid-cols-[8em_1fr] gap-4 border-b border-line py-4 mobile:grid-cols-[6.5em_1fr]"
+            >
+              <dt className="text-sub">{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="faq" title="よくある質問">
+        {page.faqs.map((faq) => (
+          <div key={faq.question} className="border-b border-line py-5">
+            <h3 className="font-medium">{faq.question}</h3>
+            <p className="text-sub">{faq.answer}</p>
+          </div>
+        ))}
+      </Section>
+
+      <p className="mb-16 flex flex-wrap gap-x-6 text-note text-sub">
+        {page.privacyHref && (
+          <a
+            href={page.privacyHref}
+            className="inline-flex min-h-11 items-center underline decoration-line underline-offset-4 hover:decoration-ink"
+          >
+            {page.name}のプライバシーポリシー
+          </a>
+        )}
+        <Link
+          href="/"
+          prefetch={false}
+          className="inline-flex min-h-11 items-center underline decoration-line underline-offset-4 hover:decoration-ink"
+        >
+          ほかのアプリを見る
+        </Link>
+      </p>
+      <JsonLd data={toJsonLd(page)} />
+    </>
+  );
+}

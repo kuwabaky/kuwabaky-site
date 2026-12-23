@@ -47,6 +47,7 @@
 
   /* 形と動き */
   --radius-icon: 22.5%;
+  --radius-screen: 18px;
   --shadow-icon: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
   --ease-pop: cubic-bezier(0.3, 1.6, 0.5, 1);
   --default-transition-duration: 250ms;

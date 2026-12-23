@@ -9,12 +9,17 @@ const person = {
   sameAs: snsLinks.map((link) => link.href),
 };
 
-/** トップに置く Person の JSON-LD。`<` を逃がして、script の中で閉じられないようにする。 */
-export function PersonJsonLd() {
+/** JSON-LD を1つ置く。`<` を逃がして、script の中で閉じられないようにする。 */
+export function JsonLd({ data }: { data: object }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
+}
+
+/** トップに置く Person の JSON-LD。 */
+export function PersonJsonLd() {
+  return <JsonLd data={person} />;
 }

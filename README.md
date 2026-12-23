@@ -20,17 +20,18 @@ GitHub Pages が `gh-pages` のブランチの直下を配る。`npm run deploy`
 
 ## データの直し方
 
-| 直す物                             | ファイル                                                       |
-| ---------------------------------- | -------------------------------------------------------------- |
-| アプリの一覧                       | `src/features/apps/apps.data.ts`（アイコンは `public/icons/`） |
-| 生活ツール（70本）の一覧           | `src/features/apps/tools.data.ts`                              |
-| 技術スタック                       | `src/features/tech-stack/tech-stack.data.ts`                   |
-| SNS のリンク（フッターと JSON-LD） | `src/shared/sns.ts`                                            |
-| お問い合わせ                       | `src/features/contact/contact.data.ts`                         |
-| 見出しと紹介文                     | `src/features/hero/hero.data.ts`                               |
-| サイト名、説明、URL                | `src/shared/site.ts`                                           |
-| 色、文字の大きさ、長い値の名前     | `src/app/globals.css` の `@theme`                              |
-| 部品の見た目                       | その部品の `className`（Tailwind のユーティリティ）            |
+| 直す物                             | ファイル                                                               |
+| ---------------------------------- | ---------------------------------------------------------------------- |
+| アプリの一覧                       | `src/features/apps/apps.data.ts`（アイコンは `public/icons/`）         |
+| アプリの紹介ページ                 | `src/features/app-pages/app-pages.data.ts`（画面は `public/screens/`） |
+| 生活ツール（70本）の一覧           | `src/features/apps/tools.data.ts`                                      |
+| 技術スタック                       | `src/features/tech-stack/tech-stack.data.ts`                           |
+| SNS のリンク（フッターと JSON-LD） | `src/shared/sns.ts`                                                    |
+| お問い合わせ                       | `src/features/contact/contact.data.ts`                                 |
+| 見出しと紹介文                     | `src/features/hero/hero.data.ts`                                       |
+| サイト名、説明、URL                | `src/shared/site.ts`                                                   |
+| 色、文字の大きさ、長い値の名前     | `src/app/globals.css` の `@theme`                                      |
+| 部品の見た目                       | その部品の `className`（Tailwind のユーティリティ）                    |
 
 構成の決まりは [AGENTS.md](AGENTS.md)。
 
