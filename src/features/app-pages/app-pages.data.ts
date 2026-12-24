@@ -12,6 +12,32 @@ export const appPages: readonly AppPage[] = [
     title: "魚歴（ぎょれき）- 食べた魚を記録する iPhone アプリ",
     summary:
       "魚歴（ぎょれき）は、これまでに食べた魚を記録する iPhone アプリです。500種の魚介から選び、食べた、調理した、捌いた、獲ったの段階を付けると、自分だけの魚図鑑ができあがります。",
+    pitch: {
+      tagline: "食べた魚の記録アプリ",
+      headline: ["食べた魚に、", "色がつく。"],
+      lead: "お寿司屋さんのカツオも、家で焼いたサンマも。食べた魚を記録するたびに、灰色だった図鑑が色づいていきます。",
+      points: ["無料", "会員登録なし", "500種の魚介"],
+      signature: {
+        heading: "食べるほど、図鑑が色づく",
+        text: "同じ魚でも、調理した、捌いた、獲ったと段階を上げるたびに、カードの色が変わります。",
+      },
+      steps: {
+        heading: "食べたら、選ぶだけ",
+        items: [
+          { title: "魚を探す", text: "名前や呼び名で検索するか、図鑑から選びます。" },
+          { title: "段階を選ぶ", text: "食べた、調理した、捌いた、獲ったから1つ選びます。" },
+          { title: "図鑑が色づく", text: "魚のカードに色が付き、点数と種数が増えます。" },
+        ],
+      },
+      headings: {
+        uses: "こんなときに",
+        features: "魚歴でできること",
+        facts: "料金と対応環境",
+        faqs: "よくある質問",
+        screens: "アプリの画面",
+      },
+      closing: ["あなたの魚歴を、", "つくろう。"],
+    },
     icon: "/icons/gyoreki.png",
     screens: [
       {
@@ -89,6 +115,35 @@ export const appPages: readonly AppPage[] = [
     title: "わくせいゲーム - 惑星を合体させて進化させる無料パズルゲーム",
     summary:
       "わくせいゲームは、惑星を投げ入れて同じ惑星どうしを合体させる、iPhone の無料パズルゲームです。中心の引力に向かって360度どこからでも投げられ、冥王星から太陽まで11種類の惑星を進化させます。",
+    pitch: {
+      tagline: "惑星の合体パズルゲーム",
+      headline: ["投げて、", "くっつけて、", "太陽へ。"],
+      lead: "中心の引力に向かって、惑星を360度から投げ入れるパズルです。同じ惑星がぶつかると、ひとまわり大きな惑星に進化します。",
+      points: ["無料", "通信なしで遊べる", "iPhone・iPad"],
+      signature: {
+        heading: "冥王星から太陽まで、11種類",
+        text: "同じ惑星を2つ合わせると、次の惑星に進化します。太陽まで育てられるか、挑戦してみてください。",
+      },
+      steps: {
+        heading: "遊び方",
+        items: [
+          {
+            title: "投げる",
+            text: "タップすると中心へまっすぐ。引っぱって離すと、向きと強さを変えられます。",
+          },
+          { title: "合体させる", text: "同じ惑星どうしがぶつかると、次の惑星に進化します。" },
+          { title: "あふれさせない", text: "惑星が点線の外に5秒はみ出すと、ゲームオーバーです。" },
+        ],
+      },
+      headings: {
+        uses: "こんなときに",
+        features: "わくせいゲームの特徴",
+        facts: "料金と対応環境",
+        faqs: "よくある質問",
+        screens: "ゲームの画面",
+      },
+      closing: ["次の惑星を、", "投げてみよう。"],
+    },
     icon: "/icons/wakusei.png",
     screens: [
       { src: "/screens/wakusei-1.webp", alt: "わくせいゲームのタイトル画面" },
@@ -154,6 +209,32 @@ export const appPages: readonly AppPage[] = [
     title: "ひとじ - 自分の一年を漢字1字で表す無料の診断アプリ",
     summary:
       "ひとじは、12問に答えると自分の一年を漢字1字で表す、iPhone の無料の診断アプリです。結果は16の型と48の字から決まり、筆で書いた字をカードにして送れます。",
+    pitch: {
+      tagline: "今年の漢字の診断アプリ",
+      headline: ["あなたの一年を、", "漢字1字に。"],
+      lead: "12問に答えると、今年のあなたを表す漢字が1字、筆で書かれます。一年を振り返る時間を、年の終わりに。",
+      points: ["無料", "名前も生年月日も不要", "12問"],
+      signature: {
+        heading: "一年は、16の型に分かれる",
+        text: "型ごとに3つの字があります。あなたの一年は、どの型でしょうか。",
+      },
+      steps: {
+        heading: "質問に答えて、1字を受け取る",
+        items: [
+          { title: "12問に答える", text: "今年の過ごし方を、4つの答えから選びます。" },
+          { title: "1字が書かれる", text: "答えにいちばん合う字が、筆順どおりに書かれます。" },
+          { title: "カードにして送る", text: "縦長の画像にして、写真や SNS に残せます。" },
+        ],
+      },
+      headings: {
+        uses: "こんなときに",
+        features: "ひとじでできること",
+        facts: "料金と対応環境",
+        faqs: "よくある質問",
+        screens: "アプリの画面",
+      },
+      closing: ["今年のあなたは、", "どんな字ですか。"],
+    },
     icon: "/icons/hitoji.png",
     screens: [
       { src: "/screens/hitoji-1.webp", alt: "質問の画面。答えるたびに墨が字の形に近づく" },
@@ -178,7 +259,7 @@ export const appPages: readonly AppPage[] = [
       },
       {
         title: "答えから決まる結果",
-        text: "同じ答えなら、いつも同じ結果です。どう答えたかの数も見られます。",
+        text: "同じ答えなら、いつも同じ結果です。回答の内訳も確認できます。",
       },
       {
         title: "カードにして共有",
@@ -219,6 +300,34 @@ export const appPages: readonly AppPage[] = [
     title: "まとめサイトブロッカー - iPhone の Safari でまとめサイトをブロック",
     summary:
       "まとめサイトブロッカーは、iPhone の Safari でまとめサイトを開く前にブロックするアプリです。サイトを1つずつ登録しなくても、既知のまとめサイトを自動で止めます。",
+    pitch: {
+      tagline: "まとめサイトをブロックする iPhone アプリ",
+      headline: ["まとめサイト、", "開く前に止まる。"],
+      lead: "検索のついでに開いて、気づけば時間が過ぎている。そうなる前に、Safari でまとめサイトを止めます。",
+      points: ["はじめの7日間は無料", "サイトの登録は不要", "閲覧履歴は保存しない"],
+      signature: {
+        heading: "「つい開く」が、ここで止まる",
+        text: "まとめサイトへのリンクをタップしても、ページは開かず、ブロックしたことを知らせる画面が出ます。",
+      },
+      steps: {
+        heading: "設定は一度だけ",
+        items: [
+          { title: "アプリをインストール", text: "App Store からダウンロードします。" },
+          {
+            title: "機能拡張をオンにする",
+            text: "設定アプリの「Safari」→「機能拡張」で、2つの項目をオンにします。",
+          },
+          { title: "いつもどおり Safari を使う", text: "まとめサイトだけが、開く前に止まります。" },
+        ],
+      },
+      headings: {
+        uses: "こんなときに",
+        features: "まとめサイトブロッカーでできること",
+        facts: "料金と対応環境",
+        faqs: "よくある質問",
+      },
+      closing: ["まとめサイトを見ない", "毎日を、今日から。"],
+    },
     icon: "/icons/matome.png",
     screens: [],
     stores: [{ label: "App Store で入手", href: "https://apps.apple.com/jp/app/id6806220167" }],
@@ -235,7 +344,7 @@ export const appPages: readonly AppPage[] = [
       },
       {
         title: "知らないまとめサイトにも対応",
-        text: "レス形式や引用の多さなどの特徴から見分け、一度立ち止まる画面を表示します。",
+        text: "レス形式や引用の多さなどの特徴から見分け、警告の画面を表示します。",
       },
       {
         title: "解除しにくい保管コード",
@@ -293,6 +402,32 @@ export const appPages: readonly AppPage[] = [
     title: "マヤ暦カレンダー - 今日のKINと紋章が分かる日本語のiPhoneアプリ",
     summary:
       "マヤ暦カレンダーは、今日のKINと紋章、銀河の音が日本語で分かる iPhone アプリです。ドリームスペルの数え方で、カレンダーのどの日にもKINが付き、予定や日記と一緒に見返せます。",
+    pitch: {
+      tagline: "日本語のマヤ暦アプリ",
+      headline: ["今日のKINと、", "一日をはじめる。"],
+      lead: "今日の紋章と銀河の音、ウェイブスペルの何日目か。マヤ暦の一日が、ホーム画面のウィジェットでも分かります。",
+      points: ["無料", "広告なし", "会員登録なし"],
+      signature: {
+        heading: "20の紋章と、13の音",
+        text: "紋章と音の組み合わせは260通り。260日で、暦がひとめぐりします。",
+      },
+      steps: {
+        heading: "自分のKINを調べる",
+        items: [
+          { title: "生年月日を入力", text: "入力した内容は、iPhone の中だけに保存します。" },
+          { title: "自分のKINが分かる", text: "KINの番号、紋章、銀河の音を表示します。" },
+          { title: "カレンダーで見返す", text: "予定や日記にも、その日のKINが付きます。" },
+        ],
+      },
+      headings: {
+        uses: "こんなときに",
+        features: "マヤ暦カレンダーでできること",
+        facts: "料金と対応環境",
+        faqs: "よくある質問",
+        screens: "アプリの画面",
+      },
+      closing: ["今日のKINを、", "見てみませんか。"],
+    },
     icon: "/icons/maya.png",
     screens: [
       { src: "/screens/maya-1.webp", alt: "今日のKINの画面。KIN 117、赤い地球、音13" },
@@ -362,6 +497,37 @@ export const appPages: readonly AppPage[] = [
     title: "Hide For You - X（Twitter）のおすすめタブとトレンドを非表示にする拡張機能",
     summary:
       "Hide For You は、ブラウザで開いた X（旧Twitter）のおすすめタブとトレンドを非表示にする、無料の拡張機能です。Chrome、Edge、Firefox と、iPhone、iPad、Mac の Safari で使えます。",
+    pitch: {
+      tagline: "X（旧Twitter）のおすすめを非表示にする拡張機能",
+      headline: ["見たい人の", "投稿だけ、見る。"],
+      lead: "X を開くと、いつの間にかおすすめを見ている。その「おすすめ」タブとトレンドを、画面から隠します。",
+      points: ["無料", "4つのブラウザに対応", "日本語・英語"],
+      signature: {
+        heading: "使う前と、使ったあと",
+        text: "「おすすめ」のタブとトレンドが消えて、フォロー中の投稿と検索が残ります。",
+      },
+      steps: {
+        heading: "追加したら、すぐ使える",
+        items: [
+          {
+            title: "ブラウザを選んで追加",
+            text: "Chrome、Edge、Firefox、Safari のストアから追加します。",
+          },
+          { title: "X を開く", text: "ブラウザで x.com を開きます。" },
+          {
+            title: "フォロー中の投稿を見る",
+            text: "おすすめとトレンドが非表示になります。Safari では、はじめに「フォロー中」を選んでください。",
+          },
+        ],
+      },
+      headings: {
+        uses: "こんなときに",
+        features: "Hide For Youでできること",
+        facts: "料金と対応環境",
+        faqs: "よくある質問",
+      },
+      closing: ["フォロー中だけの、", "静かなタイムラインへ。"],
+    },
     icon: "/icons/hide-for-you.png",
     screens: [],
     figure: {

@@ -53,16 +53,32 @@
   --default-transition-duration: 250ms;
   --default-transition-timing-function: ease;
 
+  /* 紹介ページ（/apps/<slug>/）に共通の大きさ。色と字体は、下の @theme inline でページごとの変数から読む */
+  --text-lp-head: clamp(25px, 6.6vw, 38px);
+  --text-lp-head--line-height: 1.4;
+  --text-lp-close: clamp(28px, 7.8vw, 48px);
+  --text-lp-close--line-height: 1.4;
+  --shadow-lp: 0 14px 32px -16px rgba(0, 0, 0, 0.35);
+  /* 惑星の軌道や暦の輪が、ゆっくり回る。乗っている物は逆に回して、向きを保つ */
+  --animate-lp-spin: lp-spin 90s linear infinite;
+  --animate-lp-unspin: lp-spin 90s linear infinite reverse;
+
+  @keyframes lp-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
   /* 魚歴の紹介ページ（/apps/gyoreki/）。アプリの色と、段階の色 */
   --color-gy-ground: #f0f7f4;
-  --color-gy-ink: #2f4858;
-  --color-gy-sub: #4e6a74;
+  --color-gy-ink: #123b53;
   --color-gy-line: #dce9e4;
   --color-gy-teal: #4fa6a0;
-  --color-gy-link: #2b7570;
   --color-gy-none: #e6eeea;
   --color-gy-ate: #cfe6f5;
-  --color-gy-sea: #1b4f7e;
+  --color-gy-sea: #084e66;
+  --color-gy-paper: #fffbef;
+  --color-gy-sun: #fa6544;
   /* 銀、金、虹は、上に字を置いても読める明るさにそろえてある */
   --background-image-gy-silver: linear-gradient(
     135deg,
@@ -90,33 +106,15 @@
     #94c9ff 84%,
     #c7aaff 100%
   );
-  --background-image-gy-ocean: linear-gradient(180deg, #2f74a8 0%, #1b4f7e 100%);
-  --font-gy: "Zen Maru Gothic", var(--font-sans);
+  --background-image-gy-ocean: linear-gradient(180deg, #17808f 0%, #084e66 100%);
   --radius-gy: 20px;
   --shadow-gy: 0 1px 0 rgba(47, 72, 88, 0.05), 0 14px 32px -18px rgba(47, 72, 88, 0.35);
-  --text-gy-catch: clamp(34px, 9.4vw, 60px);
-  --text-gy-catch--line-height: 1.28;
-  --text-gy-head: clamp(25px, 6.6vw, 38px);
-  --text-gy-head--line-height: 1.4;
-  /* 図鑑の札に色が付く動き（最初の画面で1回だけ） */
-  --animate-gy-veil: gy-veil 0.7s ease-out both;
-  --animate-gy-ink: gy-ink 0.7s ease-out both;
-  --animate-gy-show: gy-show 0.7s ease-out both;
+  --animate-gy-bubbles: gy-bubbles 1.8s ease-out;
 
-  @keyframes gy-veil {
-    from {
-      opacity: 1;
-    }
-    to {
-      opacity: 0;
-    }
-  }
-  @keyframes gy-show {
+  @keyframes gy-bubbles {
     from {
       opacity: 0;
-    }
-    to {
-      opacity: 1;
+      translate: 0 12px;
     }
   }
   @keyframes gy-ink {
@@ -135,6 +133,20 @@
       translate: -14% 0;
     }
   }
+}
+
+@theme inline {
+  --color-lp-ground: var(--lp-ground);
+  --color-lp-ink: var(--lp-ink);
+  --color-lp-sub: var(--lp-sub);
+  --color-lp-card: var(--lp-card);
+  --color-lp-line: var(--lp-line);
+  --color-lp-accent: var(--lp-accent);
+  --color-lp-on-accent: var(--lp-on-accent);
+  --color-lp-mark: var(--lp-mark);
+  --font-lp: var(--lp-font), var(--font-sans);
+  --font-lp-title: var(--lp-title-font, var(--lp-font)), var(--font-sans);
+  --radius-lp: var(--lp-radius, 24px);
 }
 
 @layer base {

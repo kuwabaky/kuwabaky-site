@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/make-lp-fonts.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/make-lp-fonts.mjs",
     "build": "next build",
     "lint": "eslint --max-warnings=0",
     "format": "prettier --write .",
@@ -14,12 +16,16 @@
     "deploy": "npm run check && gh-pages --dist out --branch gh-pages --dotfiles --message \"公式サイトを公開する\""
   },
   "dependencies": {
-    "@fontsource/zen-maru-gothic": "^5.3.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@expo-google-fonts/dela-gothic-one": "^0.4.1",
+    "@expo-google-fonts/kaisei-tokumin": "^0.4.2",
+    "@expo-google-fonts/mochiy-pop-one": "^0.4.1",
+    "@expo-google-fonts/yuji-boku": "^0.4.2",
+    "@expo-google-fonts/zen-maru-gothic": "^0.4.2",
     "@tailwindcss/turbopack": "~4.3.5",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
@@ -31,6 +37,7 @@
     "gh-pages": "^6.3.0",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "subset-font": "^2.10.0",
     "tailwindcss": "~4.3.5",
     "typescript": "^5.9.3"
   }

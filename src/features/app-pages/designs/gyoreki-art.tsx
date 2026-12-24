@@ -1,98 +1,22 @@
 import { Fish, type FishId, fishNames, type LevelId, levelOrder, levels } from "./gyoreki-fish";
 
-/** 最初の画面の図鑑。[魚, 段階] を左上から4列で並べる。 */
-const wall: readonly (readonly [FishId, LevelId])[] = [
-  ["0001", "ate"],
-  ["0002", "cut"],
-  ["0076", "none"],
-  ["0008", "cooked"],
-  ["0012", "caught"],
-  ["0014", "ate"],
-  ["0048", "cooked"],
-  ["0016", "none"],
-  ["0018", "cut"],
-  ["0040", "ate"],
-  ["0075", "none"],
-  ["0116", "ate"],
-  ["0119", "cooked"],
-  ["0128", "ate"],
-  ["0100", "caught"],
-  ["0111", "none"],
-];
-
-/** 色が付く順。札の並びとずらして、ぽつぽつと記録が増えるように見せる。 */
-const wallOrder = [3, 0, 9, 1, 6, 4, 2, 5, 8, 7, 10, 11, 12, 13, 14, 15];
-
-/**
- * 図鑑の札の壁。記録した魚の札は、最初は未経験の灰色で、順に段階の色が付く（1回だけ）。
- * 動きを減らす設定では、色の付いた状態で止まっている。
- */
-export function ZukanWall() {
-  return (
-    <ul className="absolute top-[-16px] left-1/2 grid w-[470px] -translate-x-1/2 -rotate-6 grid-cols-4 gap-2.5 md:w-[820px] md:gap-4 lg:top-[-30px] lg:left-[46%] lg:w-[760px] lg:gap-4">
-      {wall.map(([id, level], index) => {
-        const recorded = level !== "none";
-        const delay = { animationDelay: `${0.5 + wallOrder[index] * 0.14}s` };
-        return (
-          <li
-            key={id}
-            className={`relative aspect-[10/11] overflow-hidden rounded-2xl text-gy-ink shadow-gy lg:rounded-gy ${levels[level].bg}`}
-          >
-            {recorded && (
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 bg-gy-none opacity-0 motion-safe:animate-gy-veil"
-                style={delay}
-              />
-            )}
-            <Fish
-              id={id}
-              small
-              eager={index < 12}
-              className={`relative mx-auto mt-[12%] h-[44%] w-[80%] object-contain ${
-                recorded ? "motion-safe:animate-gy-ink" : "opacity-45 grayscale"
-              }`}
-              style={recorded ? delay : undefined}
-            />
-            <span className="relative mt-[4%] block text-center text-tiny leading-[1.35] font-bold lg:text-note">
-              {fishNames[id]}
-            </span>
-            <span className="relative block text-center text-[10px] leading-[1.4] lg:text-meta">
-              <span className={recorded ? "motion-safe:animate-gy-show" : undefined} style={delay}>
-                {levels[level].name}
-              </span>
-              {recorded && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 opacity-0 motion-safe:animate-gy-veil"
-                  style={delay}
-                >
-                  {levels.none.name}
-                </span>
-              )}
-            </span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 /** 5段階を、同じ1尾（マアジ）で見せる。段階が上がるほど、札が長くなる。 */
 export function LevelLadder() {
   return (
-    <ol className="flex h-full flex-col justify-center gap-2 px-5">
+    <ol className="mt-9 flex flex-col gap-2.5 lg:mt-0">
       {levelOrder.map((id, index) => (
         <li
           key={id}
-          className={`flex h-[46px] items-center justify-between rounded-2xl pr-3 pl-4 text-gy-ink ${levels[id].bg}`}
-          style={{ width: `${72 + index * 7}%` }}
+          className={`flex h-16 items-center justify-between rounded-gy pr-4 pl-5 text-lp-ink lg:h-20 ${levels[id].bg}`}
+          style={{ width: `${68 + index * 8}%` }}
         >
-          <span className="font-gy text-[16px] font-black tracking-label">{levels[id].name}</span>
+          <span className="font-lp text-[18px] tracking-label lg:text-[21px]">
+            {levels[id].name}
+          </span>
           <Fish
             id="0003"
             small
-            className={`h-auto w-[78px] ${id === "none" ? "opacity-45 grayscale" : ""}`}
+            className={`h-auto w-[96px] lg:w-[124px] ${id === "none" ? "opacity-45 grayscale" : ""}`}
           />
         </li>
       ))}
@@ -189,7 +113,7 @@ export function SearchSketch() {
       <div className="flex items-center gap-4 rounded-gy bg-gy-ate px-5 py-4">
         <Fish id="0001" small className="h-auto w-[118px]" />
         <p className="leading-stack">
-          <span className="block font-gy text-[18px] font-black">{fishNames["0001"]}</span>
+          <span className="block font-lp text-[18px]">{fishNames["0001"]}</span>
           <span className="block text-meta">{levels.ate.name}</span>
         </p>
       </div>
@@ -243,7 +167,7 @@ export function ShareMosaic() {
           </span>
         ))}
       </div>
-      <div className="absolute inset-0 m-auto flex h-[52%] w-[50%] items-center justify-center rounded-gy bg-white/90 shadow-gy">
+      <div className="absolute inset-0 m-auto flex h-[150px] w-[46%] flex-col items-center justify-center rounded-gy bg-white shadow-gy">
         <img
           src="/lp/gyoreki/logo.png"
           alt=""
@@ -251,8 +175,10 @@ export function ShareMosaic() {
           height={702}
           loading="lazy"
           decoding="async"
-          className="h-auto w-[72%]"
+          className="h-auto w-[62%]"
         />
+        <span className="mt-1 text-[22px] leading-[1.3] font-bold">96種</span>
+        <span className="text-[17px] leading-[1.3] font-bold text-lp-sub">170点</span>
       </div>
     </div>
   );
