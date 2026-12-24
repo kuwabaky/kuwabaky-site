@@ -8,7 +8,25 @@ import type { AppPage as AppPageData } from "./types";
 
 /** 構造化データ。画面に出している事だけを書く。評価の数は変わるので入れない。 */
 export function AppPageJsonLd({ page }: { page: AppPageData }) {
-  return <JsonLd data={toJsonLd(page)} />;
+  return (
+    <>
+      <JsonLd data={toJsonLd(page)} />
+      <JsonLd data={toFaqJsonLd(page)} />
+    </>
+  );
+}
+
+/** ページに出している「よくある質問」と同じ文。 */
+function toFaqJsonLd(page: AppPageData) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: page.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
 }
 
 function toJsonLd(page: AppPageData) {
