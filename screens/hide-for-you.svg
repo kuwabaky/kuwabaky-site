@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" font-family="-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif"><style>.cap{font-size:14px;font-weight:600;fill:#1d1d1f}.tab{font-size:14px}.sm{font-size:12px;fill:#6e6e73}</style>
+<g transform="translate(0 0)">
+<text x="0" y="22" class="cap">使う前</text>
+<rect x="0.5" y="38.5" width="319" height="300" rx="14" fill="#fff" stroke="#d8d8dc"/>
+<rect x="12" y="46" width="86" height="34" rx="8" fill="#fff1f0" stroke="#e5484d" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="26" y="68" class="tab" font-weight="600">おすすめ</text>
+<text x="112" y="68" class="tab" fill="#6e6e73">フォロー中</text>
+<path d="M0.5 88.5H208.5M208.5 38.5V338" stroke="#e8e8ed"/>
+<circle cx="28" cy="116" r="12" fill="#e8e8ed"/>
+<rect x="50" y="104" width="70" height="9" rx="4.5" fill="#d8d8dc"/>
+<rect x="50" y="122" width="142" height="8" rx="4" fill="#e8e8ed"/>
+<rect x="50" y="138" width="112" height="8" rx="4" fill="#e8e8ed"/>
+<circle cx="28" cy="194" r="12" fill="#e8e8ed"/>
+<rect x="50" y="182" width="70" height="9" rx="4.5" fill="#d8d8dc"/>
+<rect x="50" y="200" width="142" height="8" rx="4" fill="#e8e8ed"/>
+<rect x="50" y="216" width="112" height="8" rx="4" fill="#e8e8ed"/>
+<circle cx="28" cy="272" r="12" fill="#e8e8ed"/>
+<rect x="50" y="260" width="70" height="9" rx="4.5" fill="#d8d8dc"/>
+<rect x="50" y="278" width="142" height="8" rx="4" fill="#e8e8ed"/>
+<rect x="50" y="294" width="112" height="8" rx="4" fill="#e8e8ed"/>
+<rect x="220" y="50" width="88" height="24" rx="12" fill="#f2f2f5"/>
+<text x="234" y="66" class="sm">検索</text>
+<rect x="218" y="96" width="92" height="150" rx="10" fill="#fff1f0" stroke="#e5484d" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="230" y="118" class="tab" font-weight="600">トレンド</text>
+<rect x="230" y="134" width="66" height="8" rx="4" fill="#e9c4c4"/>
+<rect x="230" y="161" width="54" height="8" rx="4" fill="#e9c4c4"/>
+<rect x="230" y="188" width="62" height="8" rx="4" fill="#e9c4c4"/>
+<rect x="230" y="215" width="48" height="8" rx="4" fill="#e9c4c4"/>
+</g>
+<g transform="translate(360 0)">
+<text x="0" y="22" class="cap">使ったあと</text>
+<rect x="0.5" y="38.5" width="319" height="300" rx="14" fill="#fff" stroke="#d8d8dc"/>
+<text x="70" y="68" class="tab" font-weight="600">フォロー中</text>
+<rect x="70" y="78" width="70" height="3" rx="1.5" fill="#1d1d1f"/>
+<path d="M0.5 88.5H208.5M208.5 38.5V338" stroke="#e8e8ed"/>
+<circle cx="28" cy="116" r="12" fill="#e8e8ed"/>
+<rect x="50" y="104" width="70" height="9" rx="4.5" fill="#d8d8dc"/>
+<rect x="50" y="122" width="142" height="8" rx="4" fill="#e8e8ed"/>
+<rect x="50" y="138" width="112" height="8" rx="4" fill="#e8e8ed"/>
+<circle cx="28" cy="194" r="12" fill="#e8e8ed"/>
+<rect x="50" y="182" width="70" height="9" rx="4.5" fill="#d8d8dc"/>
+<rect x="50" y="200" width="142" height="8" rx="4" fill="#e8e8ed"/>
+<rect x="50" y="216" width="112" height="8" rx="4" fill="#e8e8ed"/>
+<circle cx="28" cy="272" r="12" fill="#e8e8ed"/>
+<rect x="50" y="260" width="70" height="9" rx="4.5" fill="#d8d8dc"/>
+<rect x="50" y="278" width="142" height="8" rx="4" fill="#e8e8ed"/>
+<rect x="50" y="294" width="112" height="8" rx="4" fill="#e8e8ed"/>
+<rect x="220" y="50" width="88" height="24" rx="12" fill="#f2f2f5"/>
+<text x="234" y="66" class="sm">検索</text>
+</g>
+</svg>

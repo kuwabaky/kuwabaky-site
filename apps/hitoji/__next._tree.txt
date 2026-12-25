@@ -1,0 +1,8 @@
+:HL["/_next/static/chunks/0mfd2r6fly7aj.css","style"]
+:HL["/lp/hitoji/font.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/icons/hitoji.png","image"]
+:HL["/icons/me.png","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"hitoji","s":["privacy"]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"apps","h":262240,"c":"$Q2"}]]
+0:{"b":"NhxCZ56GzO7wIq0103N-I","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

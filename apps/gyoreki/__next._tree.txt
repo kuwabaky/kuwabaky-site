@@ -1,0 +1,9 @@
+:HL["/_next/static/chunks/0mfd2r6fly7aj.css","style"]
+:HL["/lp/gyoreki/font.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/lp/gyoreki/fish-0001.webp","image",{"imageSrcSet":"/lp/gyoreki/m/fish-0001.webp 360w, /lp/gyoreki/fish-0001.webp 640w","imageSizes":"(max-width: 576px) 76vw, 500px","fetchPriority":"high"}]
+:HL["/icons/gyoreki.png","image"]
+:HL["/icons/me.png","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"gyoreki","s":["privacy"]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"apps","h":262240,"c":"$Q2"}]]
+0:{"b":"NhxCZ56GzO7wIq0103N-I","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
