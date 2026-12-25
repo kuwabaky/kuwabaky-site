@@ -7,7 +7,7 @@
 機能ごとにフォルダを分ける。1つのフォルダを読めば、その機能を直せることを軸にする。
 
 - `src/app/`: ルート、layout、404、sitemap、robots だけ。中身は持たず、機能を並べるだけにする。
-- `src/features/<機能>/`: 機能ごとの部品、データ（`*.data.ts`）、型（`types.ts`）。今の機能は hero、apps、extensions、tech-stack、contact、site-footer、not-found。
+- `src/features/<機能>/`: 機能ごとの部品、データ（`*.data.ts`）、型（`types.ts`）。今の機能は hero、apps、app-pages、extensions、tech-stack、contact、site-footer、not-found。
   - 外へ出す物は `index.ts` からだけ出す。外からは `@/features/<機能>` だけを import する。
   - 機能から別の機能を import しない。2つ以上で使う物は `src/shared/` に移す。
 - `src/shared/`: 2つ以上の場所で使う物だけ（サイトの設定 `site.ts`、メタデータ、SNS のリンク `sns.ts`、共通の型、`ui/` の小さな部品）。shared から機能は import しない。
@@ -21,7 +21,11 @@
 ## 足す物ごとの置き場所
 
 - 新しい機能: `src/features/<機能>/` に部品と `index.ts` を作り、`src/app/page.tsx` に並べる。
-- 新しいアプリの行: `src/features/apps/apps.data.ts` に1行足し、アイコン（132px の PNG）を `public/icons/` に置く。
+- 新しいアプリの紹介ページ（`/apps/<slug>/`）: `src/features/app-pages/app-pages.data.ts` に1件足す（ページ、title、構造化データ、sitemap に全部出る）。画面の画像は 480×1043 の WebP で `public/screens/` に置く。書く前に、アプリの AGENTS.md の「ストアの掲載で守ること」を読み、出さない語を入れない。料金と対応 OS は公開中のストアと同じにする。slug は公開後に変えない。
+- アプリごとのデザイン: 紹介ページは、そのアプリの雰囲気に合わせてデザインする（本人、2026-12-23）。`src/features/app-pages/designs/<slug>.tsx` に置き、`designs/index.ts` に足す。文は `app-pages.data.ts` から読み、デザインの中に書き写さない。素材は `public/lp/<slug>/`。構成は `docs/design/lp-pattern.md` の型に沿い、最初の画面と「らしさの絵」はアプリごとに作る。
+- 紹介ページの見出しの字体: `scripts/make-lp-fonts.mjs` の `fonts` に1行足す。そのページで使う字だけの小さなファイルが、`npm run dev` と `npm run build` の前に作られる（git には入れない）。データの外の字を見出しの字体で出すときは `designs/display-text.ts` に足す。
+- 公開前のアプリの紹介ページは、このリポジトリに入れない（公開のリポジトリなので）。仮のページは非公開の personal の `docs/marketing/lp-drafts/` に置く。
+- 新しいアプリの行: `src/features/apps/apps.data.ts` に1行足し（行き先は紹介ページ）、アイコン（132px の PNG）を `public/icons/` に置く。
 - 生活ツール（`/apps/` の70本の一覧）: `src/features/apps/tools.data.ts`。App Store で公開されたら、その行に `store` を足す（「公開中」の行と、一覧のリンクに出る）。公開前の物には入れない。
 - ブラウザの拡張機能: `src/features/extensions/extensions.data.ts`。公開中のストアだけを `stores` に、ブラウザごとに入れる。
 - 新しい SNS: `src/shared/sns.ts` に1行足す。フッターと JSON-LD の sameAs に両方出る。アイコンは Simple Icons などの SVG のパスを写さず、ファイルから読み出して入れる。

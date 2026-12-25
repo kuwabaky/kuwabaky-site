@@ -6,31 +6,31 @@ export const apps: readonly App[] = [
   {
     name: "魚歴",
     description: "食べた魚と釣った魚を記録する図鑑",
-    href: "https://apps.apple.com/jp/app/id6816183382",
+    href: "/apps/gyoreki/",
     icon: "/icons/gyoreki.png",
   },
   {
     name: "わくせいゲーム",
     description: "惑星を進化させる合体パズル",
-    href: "https://apps.apple.com/jp/app/id6817854214",
+    href: "/apps/wakusei/",
     icon: "/icons/wakusei.png",
   },
   {
     name: "ひとじ",
     description: "一年を漢字1字で表す診断",
-    href: "https://apps.apple.com/jp/app/id6835277325",
+    href: "/apps/hitoji/",
     icon: "/icons/hitoji.png",
   },
   {
     name: "まとめサイトブロッカー",
     description: "まとめサイトに取られる時間を取り戻す",
-    href: "https://apps.apple.com/jp/app/id6806220167",
+    href: "/apps/matome-blocker/",
     icon: "/icons/matome.png",
   },
   {
     name: "マヤ暦カレンダー",
     description: "今日のKINと紋章が分かる日記とカレンダー",
-    href: "https://apps.apple.com/jp/app/id6842336546",
+    href: "/apps/maya/",
     icon: "/icons/maya.png",
   },
 ];

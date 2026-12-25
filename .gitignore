@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 紹介ページの見出しの字体（scripts/make-lp-fonts.mjs が作る）
+/public/lp/*/font.woff2

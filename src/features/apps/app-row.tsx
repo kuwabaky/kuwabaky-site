@@ -7,7 +7,7 @@ type Props = {
   icon: string;
 };
 
-/** App Store で入手できるアプリの1行。アイコン、名前と一言、矢印を並べる。 */
+/** アプリの1行。アイコン、名前と一言、矢印を並べる。 */
 export function AppRow({ name, description, href, icon }: Props) {
   return (
     <li className="border-b border-line">

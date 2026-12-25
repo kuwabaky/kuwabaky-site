@@ -47,10 +47,106 @@
 
   /* 形と動き */
   --radius-icon: 22.5%;
+  --radius-screen: 18px;
   --shadow-icon: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
   --ease-pop: cubic-bezier(0.3, 1.6, 0.5, 1);
   --default-transition-duration: 250ms;
   --default-transition-timing-function: ease;
+
+  /* 紹介ページ（/apps/<slug>/）に共通の大きさ。色と字体は、下の @theme inline でページごとの変数から読む */
+  --text-lp-head: clamp(25px, 6.6vw, 38px);
+  --text-lp-head--line-height: 1.4;
+  --text-lp-close: clamp(28px, 7.8vw, 48px);
+  --text-lp-close--line-height: 1.4;
+  --shadow-lp: 0 14px 32px -16px rgba(0, 0, 0, 0.35);
+  /* 惑星の軌道や暦の輪が、ゆっくり回る。乗っている物は逆に回して、向きを保つ */
+  --animate-lp-spin: lp-spin 90s linear infinite;
+  --animate-lp-unspin: lp-spin 90s linear infinite reverse;
+
+  @keyframes lp-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  /* 魚歴の紹介ページ（/apps/gyoreki/）。アプリの色と、段階の色 */
+  --color-gy-ground: #f0f7f4;
+  --color-gy-ink: #123b53;
+  --color-gy-line: #dce9e4;
+  --color-gy-teal: #4fa6a0;
+  --color-gy-none: #e6eeea;
+  --color-gy-ate: #cfe6f5;
+  --color-gy-sea: #084e66;
+  --color-gy-paper: #fffbef;
+  --color-gy-sun: #fa6544;
+  /* 銀、金、虹は、上に字を置いても読める明るさにそろえてある */
+  --background-image-gy-silver: linear-gradient(
+    135deg,
+    #bfc8d1 0%,
+    #e4e9ee 28%,
+    #ffffff 50%,
+    #d5dce3 78%,
+    #b4bec8 100%
+  );
+  --background-image-gy-gold: linear-gradient(
+    135deg,
+    #edbe3c 0%,
+    #f6d56b 30%,
+    #fff7d1 52%,
+    #f3cc55 78%,
+    #e3ae2a 100%
+  );
+  --background-image-gy-rainbow: linear-gradient(
+    100deg,
+    #ffa3b3 0%,
+    #ffc78a 18%,
+    #ffeb85 36%,
+    #fffdf2 50%,
+    #a0e8bb 66%,
+    #94c9ff 84%,
+    #c7aaff 100%
+  );
+  --background-image-gy-ocean: linear-gradient(180deg, #17808f 0%, #084e66 100%);
+  --radius-gy: 20px;
+  --shadow-gy: 0 1px 0 rgba(47, 72, 88, 0.05), 0 14px 32px -18px rgba(47, 72, 88, 0.35);
+  --animate-gy-bubbles: gy-bubbles 1.8s ease-out;
+
+  @keyframes gy-bubbles {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+  @keyframes gy-ink {
+    from {
+      filter: grayscale(1) opacity(0.45);
+    }
+    to {
+      filter: grayscale(0) opacity(1);
+    }
+  }
+  @keyframes gy-drift {
+    from {
+      translate: 14% 0;
+    }
+    to {
+      translate: -14% 0;
+    }
+  }
+}
+
+@theme inline {
+  --color-lp-ground: var(--lp-ground);
+  --color-lp-ink: var(--lp-ink);
+  --color-lp-sub: var(--lp-sub);
+  --color-lp-card: var(--lp-card);
+  --color-lp-line: var(--lp-line);
+  --color-lp-accent: var(--lp-accent);
+  --color-lp-on-accent: var(--lp-on-accent);
+  --color-lp-mark: var(--lp-mark);
+  --font-lp: var(--lp-font), var(--font-sans);
+  --font-lp-title: var(--lp-title-font, var(--lp-font)), var(--font-sans);
+  --radius-lp: var(--lp-radius, 24px);
 }
 
 @layer base {
@@ -75,5 +171,30 @@
   ::selection {
     background: var(--color-mark);
     color: var(--color-ink);
+  }
+}
+
+/*
+ * 魚歴の紹介ページ。スクロールで画面に入った魚に色が付き、海の魚が左へ泳ぐ。
+ * スクロールに連動する動きは Tailwind のユーティリティで書けないので、ここに置く。
+ * 対応していないブラウザと、動きを減らす設定では、色の付いた止まった絵になる。
+ */
+@utility gy-tint {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: gy-ink linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 38%;
+    }
+  }
+}
+
+@utility gy-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: gy-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
   }
 }
