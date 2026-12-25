@@ -1,4 +1,4 @@
-import { LevelDots, LevelLadder, SearchSketch, ShareMosaic, SpeciesCollage } from "./gyoreki-art";
+import { LevelLadder, RecordCards, SearchSketch, ShareMosaic, SpeciesCollage } from "./gyoreki-art";
 import { Fish, type FishId } from "./gyoreki-fish";
 import { GyorekiSea } from "./gyoreki-sea";
 import {
@@ -32,29 +32,16 @@ const theme = {
 const stripFish: readonly FishId[] = ["0001", "0076", "0040", "0003"];
 const stripTilt = ["rotate-[1.5deg]", "-rotate-2", "rotate-1", "-rotate-1"] as const;
 
-/** 「できること」の絵。データの並び（5段階、500種、検索、共有）と同じ順に置く。 */
+/** 「できること」の絵。データの並び（一覧、共有、500種、検索）と同じ順に置く。 */
 const featureArt = [
-  <div key="levels" className="grid h-full grid-cols-3 content-center gap-2.5 bg-gy-ate/50 px-5">
-    {(["0012", "0002", "0018", "0008", "0048", "0100"] as const).map((id, index) => (
-      <span
-        key={id}
-        className={`flex aspect-[3/2] items-center justify-center rounded-2xl ${
-          ["bg-gy-rainbow", "bg-gy-gold", "bg-white", "bg-gy-silver", "bg-gy-gold", "bg-white"][
-            index
-          ]
-        }`}
-      >
-        <Fish id={id} small className="h-auto w-[78%]" />
-      </span>
-    ))}
-  </div>,
+  <RecordCards key="records" />,
+  <ShareMosaic key="share" />,
   <SpeciesCollage key="species" />,
   <SearchSketch key="search" />,
-  <ShareMosaic key="share" />,
 ];
 
 /**
- * 魚歴の紹介ページ。波の上の魚から始まり、海の中で図鑑に色が付き、最後にまた海へ出る。
+ * 魚歴の紹介ページ。太陽の中の点数から始まり、海の中でレベルごとの点数を見せ、最後にまた海へ出る。
  */
 export function GyorekiDesign({ page }: DesignProps) {
   const { pitch } = page;
@@ -68,7 +55,7 @@ export function GyorekiDesign({ page }: DesignProps) {
           <div className="relative -mt-px bg-gy-sea px-6 pt-3 pb-14 text-white lg:z-10 lg:bg-transparent lg:pt-16 lg:pb-52 lg:pl-10 lg:text-lp-ink">
             <h1>
               <NameTag page={page} />
-              <span className="mt-5 block font-lp text-[clamp(40px,11.6vw,64px)] leading-[1.25]">
+              <span className="mt-5 block font-lp text-[clamp(32px,10.6vw,52px)] leading-[1.25]">
                 <Lines lines={pitch.headline} />
               </span>
             </h1>
@@ -86,7 +73,6 @@ export function GyorekiDesign({ page }: DesignProps) {
       <section className="bg-linear-to-b from-gy-sea to-[#0b6b7f] pt-6 pb-24 text-white lg:pt-16">
         <Wrap className="lg:grid lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-14">
           <div>
-            <LevelDots className="mb-3" />
             <Heading>{pitch.signature.heading}</Heading>
             <p className="mt-3">{pitch.signature.text}</p>
           </div>
@@ -109,7 +95,7 @@ export function GyorekiDesign({ page }: DesignProps) {
                 <Fish
                   id={stripFish[index % stripFish.length]}
                   small
-                  className={`mt-3 h-auto w-[50px] sm:w-[64px] ${index === 1 ? "opacity-45 grayscale" : "gy-tint"}`}
+                  className={`mt-3 h-auto w-[50px] sm:w-[64px] ${index === 1 ? "opacity-45 grayscale" : ""}`}
                 />
               </li>
             ))}

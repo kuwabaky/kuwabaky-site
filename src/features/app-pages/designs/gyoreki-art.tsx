@@ -1,30 +1,66 @@
 import { Fish, type FishId, fishNames, type LevelId, levelOrder, levels } from "./gyoreki-fish";
 
-/** 5段階を、同じ1尾（マアジ）で見せる。段階が上がるほど、札が長くなる。 */
+/** レベルと点数を、同じ1尾（マアジ）で見せる。点数が高いほど、札が長くなる。 */
 export function LevelLadder() {
   return (
     <ol className="mt-9 flex flex-col gap-2.5 lg:mt-0">
-      {levelOrder.map((id, index) => (
-        <li
-          key={id}
-          className={`flex h-16 items-center justify-between rounded-gy pr-4 pl-5 text-lp-ink lg:h-20 ${levels[id].bg}`}
-          style={{ width: `${68 + index * 8}%` }}
-        >
-          <span className="font-lp text-[18px] tracking-label lg:text-[21px]">
-            {levels[id].name}
-          </span>
-          <Fish
-            id="0003"
-            small
-            className={`h-auto w-[96px] lg:w-[124px] ${id === "none" ? "opacity-45 grayscale" : ""}`}
-          />
-        </li>
-      ))}
+      {levelOrder
+        .filter((id) => id !== "none")
+        .map((id, index) => (
+          <li
+            key={id}
+            className={`flex h-[72px] items-center gap-3 rounded-gy pr-5 pl-5 text-lp-ink lg:h-24 ${levels[id].bg}`}
+            style={{ width: `${79 + index * 7}%` }}
+          >
+            <span className="font-lp text-[18px] tracking-label lg:text-[21px]">
+              {levels[id].name}
+            </span>
+            <Fish id="0003" small className="ml-auto h-auto w-[72px] lg:w-[124px]" />
+            <span className="w-[2.1em] text-right font-lp text-[26px] leading-none whitespace-nowrap lg:text-[34px]">
+              {levels[id].points}
+              <span className="text-[0.6em]">点</span>
+            </span>
+          </li>
+        ))}
     </ol>
   );
 }
 
-/** 収録している魚介の幅を見せる寄せ集め。画面に入ると色が付く。 */
+/** 魚ごとの経験の一覧。アプリの図鑑と同じく、魚の名前とレベルを札に出す。 */
+const records: readonly (readonly [FishId, LevelId])[] = [
+  ["0001", "ate"],
+  ["0002", "cut"],
+  ["0003", "caught"],
+  ["0040", "cooked"],
+  ["0018", "ate"],
+  ["0076", "none"],
+];
+
+export function RecordCards() {
+  return (
+    <div
+      aria-hidden="true"
+      className="grid h-full grid-cols-3 content-center gap-2 bg-gy-ground px-4 text-gy-ink"
+    >
+      {records.map(([id, level]) => (
+        <span
+          key={id}
+          className={`flex flex-col items-center rounded-2xl px-1 pt-3 pb-2.5 leading-stack ${levels[level].bg}`}
+        >
+          <Fish
+            id={id}
+            small
+            className={`h-8 w-[78%] object-contain ${level === "none" ? "opacity-45 grayscale" : ""}`}
+          />
+          <span className="mt-2 text-[12px] font-bold">{fishNames[id]}</span>
+          <span className="text-[12px]">{levels[level].name}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** 収録している魚介の幅を見せる寄せ集め。 */
 export function SpeciesCollage() {
   return (
     <div className="relative mx-auto h-full max-w-[420px]">
@@ -32,61 +68,61 @@ export function SpeciesCollage() {
         id="0101"
         small
         alt={fishNames["0101"]}
-        className="absolute top-[7%] left-[5%] h-auto w-[56%] gy-tint"
+        className="absolute top-[7%] left-[5%] h-auto w-[56%]"
       />
       <Fish
         id="0116"
         medium
         alt={fishNames["0116"]}
-        className="absolute top-[9%] right-[3%] h-auto w-[35%] gy-tint"
+        className="absolute top-[9%] right-[3%] h-auto w-[35%]"
       />
       <Fish
         id="0128"
         medium
         alt={fishNames["0128"]}
-        className="absolute top-[19%] left-[3%] h-auto w-[31%] gy-tint"
+        className="absolute top-[19%] left-[3%] h-auto w-[31%]"
       />
       <Fish
         id="0048"
         small
         alt={fishNames["0048"]}
-        className="absolute top-[21%] left-[37%] h-auto w-[25%] gy-tint"
+        className="absolute top-[21%] left-[37%] h-auto w-[25%]"
       />
       <Fish
         id="0119"
         small
         alt={fishNames["0119"]}
-        className="absolute top-[53%] left-[3%] h-auto w-[27%] gy-tint"
+        className="absolute top-[53%] left-[3%] h-auto w-[27%]"
       />
       <Fish
         id="0075"
         small
         alt={fishNames["0075"]}
-        className="absolute top-[50%] left-[34%] h-auto w-[25%] gy-tint"
+        className="absolute top-[50%] left-[34%] h-auto w-[25%]"
       />
       <Fish
         id="0137"
         small
         alt={fishNames["0137"]}
-        className="absolute bottom-[6%] left-[7%] h-auto w-[17%] gy-tint"
+        className="absolute bottom-[6%] left-[7%] h-auto w-[17%]"
       />
       <Fish
         id="0126"
         medium
         alt={fishNames["0126"]}
-        className="absolute bottom-[4%] left-[28%] h-auto w-[30%] gy-tint"
+        className="absolute bottom-[4%] left-[28%] h-auto w-[30%]"
       />
       <Fish
         id="0154"
         small
         alt={fishNames["0154"]}
-        className="absolute right-[21%] bottom-[8%] h-auto w-[18%] gy-tint"
+        className="absolute right-[21%] bottom-[8%] h-auto w-[18%]"
       />
       <Fish
         id="0111"
         small
         alt={fishNames["0111"]}
-        className="absolute right-[1%] bottom-[5%] h-auto w-[21%] gy-tint"
+        className="absolute right-[1%] bottom-[5%] h-auto w-[21%]"
       />
     </div>
   );
@@ -121,7 +157,7 @@ export function SearchSketch() {
   );
 }
 
-/** 共有の画像のモザイク。[魚, 段階] を6列で並べる。 */
+/** 共有の画像のモザイク。[魚, レベル] を6列で並べる。 */
 const mosaic: readonly (readonly [FishId, LevelId])[] = [
   ["0001", "ate"],
   ["0018", "ate"],
@@ -177,20 +213,9 @@ export function ShareMosaic() {
           decoding="async"
           className="h-auto w-[62%]"
         />
-        <span className="mt-1 text-[22px] leading-[1.3] font-bold">96種</span>
-        <span className="text-[17px] leading-[1.3] font-bold text-lp-sub">170点</span>
+        <span className="mt-1 text-[28px] leading-[1.2] font-bold">170点</span>
+        <span className="text-[15px] leading-[1.3] font-bold text-lp-sub">96 / 500種</span>
       </div>
     </div>
-  );
-}
-
-/** 見出しの上に置く、5段階の色の点。 */
-export function LevelDots({ className = "" }: { className?: string }) {
-  return (
-    <span aria-hidden="true" className={`flex gap-1.5 ${className}`}>
-      {levelOrder.map((id) => (
-        <span key={id} className={`size-2.5 rounded-full ring-1 ring-gy-ink/10 ${levels[id].bg}`} />
-      ))}
-    </span>
   );
 }
