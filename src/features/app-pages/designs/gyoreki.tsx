@@ -1,6 +1,6 @@
 import { LevelDots, LevelLadder, SearchSketch, ShareMosaic, SpeciesCollage } from "./gyoreki-art";
 import { Fish, type FishId } from "./gyoreki-fish";
-import { GyorekiSea } from "./gyoreki-sea";
+import { GyorekiFlow } from "./gyoreki-flow";
 import {
   Closing,
   type DesignProps,
@@ -54,31 +54,25 @@ const featureArt = [
 ];
 
 /**
- * 魚歴の紹介ページ。波の上の魚から始まり、海の中で図鑑に色が付き、最後にまた海へ出る。
+ * 魚歴の紹介ページ。魚ごとの経験を書いたカードが流れる所から始まり、海の中で図鑑に色が付き、最後にまた海へ出る。
  */
 export function GyorekiDesign({ page }: DesignProps) {
   const { pitch } = page;
   return (
     <LpRoot slug={page.slug} theme={theme}>
-      <header className="relative bg-gy-paper">
-        <div className="mx-auto max-w-[1120px] lg:grid lg:grid-cols-[1fr_1.15fr] lg:pt-10">
-          <div className="lg:order-2 lg:self-end">
-            <GyorekiSea />
-          </div>
-          <div className="relative -mt-px bg-gy-sea px-6 pt-3 pb-14 text-white lg:z-10 lg:bg-transparent lg:pt-16 lg:pb-52 lg:pl-10 lg:text-lp-ink">
-            <h1>
-              <NameTag page={page} />
-              <span className="mt-5 block font-lp text-[clamp(40px,11.6vw,64px)] leading-[1.25]">
-                <Lines lines={pitch.headline} />
-              </span>
-            </h1>
-            <p className="mt-4 max-w-[30em]">{pitch.lead}</p>
-            <StoreButtons
-              page={page}
-              className="mt-7"
-              buttonClassName="rounded-full bg-white text-lp-ink lg:bg-lp-accent lg:text-white"
-            />
-            <Points page={page} className="mt-4 [--lp-mark:#8fe0d6] lg:[--lp-mark:#e04e2c]" />
+      <header className="overflow-hidden bg-gy-mint pt-5 pb-9 lg:pt-8 lg:pb-14">
+        <GyorekiFlow />
+        <div className="mx-auto max-w-[1120px] px-6 pt-7 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-x-12 lg:pt-10">
+          <h1>
+            <NameTag page={page} />
+            <span className="mt-4 block font-lp text-[clamp(34px,10.7vw,42px)] leading-[1.3] lg:text-[clamp(42px,5vw,56px)]">
+              <Lines lines={pitch.headline} />
+            </span>
+          </h1>
+          <div>
+            <p className="mt-3 max-w-[30em]">{pitch.lead}</p>
+            <StoreButtons page={page} className="mt-5" />
+            <Points page={page} className="mt-4 [--lp-mark:#2b7570]" />
           </div>
         </div>
       </header>
