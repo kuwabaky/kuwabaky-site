@@ -7,7 +7,7 @@ function Sky() {
       height="360"
       className="absolute inset-0 size-full overflow-visible"
     >
-      <circle cx="298" cy="112" r="77" className="fill-gy-sun" />
+      <circle cx="210" cy="112" r="106" fill="#df4a2a" />
       <g fill="#f8e9c3">
         <path
           className="lg:hidden"
@@ -16,10 +16,6 @@ function Sky() {
         <path d="M500 97H390a4 4 0 0 1 0-8h13a3 3 0 0 0 0-6h-62a4 4 0 0 1 0-8h78a3 3 0 0 0 0-6h-29a4 4 0 0 1 0-8h110a4 4 0 0 1 0 8h-26a3 3 0 0 0 0 6h-11a4 4 0 0 0 0 8h37a3 3 0 0 1 0 6Z" />
         <rect x="372" y="61" width="10" height="8" rx="4" />
       </g>
-      <path
-        className="fill-gy-paper"
-        d="M215 58h58a3 3 0 0 1 0 6h-58zm84 34h99v5h-99a2.5 2.5 0 0 1 0-5m11-17h48v8h-48a4 4 0 0 1 0-8"
-      />
       <g className="fill-gy-ink">
         <path d="M59 23q13-1 21 6Q87 17 105 15 90 20 81 36 71 26 59 23" />
         <path d="M113 10q9-1 14 4 6-6 17-4-12 1-17 9-5-6-14-9" />
@@ -32,6 +28,26 @@ function Sky() {
         <circle cx="396" cy="103" r="2" />
         <circle cx="391" cy="135" r="3" />
       </g>
+    </svg>
+  );
+}
+
+/** 点数の例。数はアプリの画面の写真と同じにする。 */
+function Score() {
+  return (
+    <svg
+      viewBox="0 0 420 360"
+      width="420"
+      height="360"
+      className="absolute inset-0 size-full overflow-visible fill-white font-lp"
+      textAnchor="middle"
+    >
+      <text x="210" y="118" fontSize="84">
+        170<tspan fontSize="34">点</tspan>
+      </text>
+      <text x="210" y="154" fontSize="23">
+        96 / 500種
+      </text>
     </svg>
   );
 }
@@ -127,6 +143,8 @@ export function GyorekiSea() {
   return (
     <div aria-hidden="true" className="relative aspect-7/6 w-full">
       <Sky />
+      <Score />
+      <Surf />
       <img
         width="640"
         height="309"
@@ -134,10 +152,9 @@ export function GyorekiSea() {
         fetchPriority="high"
         src="/lp/gyoreki/fish-0001.webp"
         srcSet="/lp/gyoreki/m/fish-0001.webp 360w, /lp/gyoreki/fish-0001.webp 640w"
-        sizes="(max-width: 576px) 76vw, 500px"
-        className="absolute top-[14%] left-[12%] w-[76%] rotate-17"
+        sizes="(max-width: 576px) 56vw, 370px"
+        className="absolute top-[52%] left-[5%] w-[56%] -scale-x-100 -rotate-8"
       />
-      <Surf />
       <img
         width="640"
         height="366"
@@ -146,17 +163,7 @@ export function GyorekiSea() {
         srcSet="/lp/gyoreki/m/fish-0012.webp 360w, /lp/gyoreki/fish-0012.webp 640w"
         sizes="(max-width: 576px) 39vw, 256px"
         fetchPriority="low"
-        className="absolute top-[56%] left-[12%] w-[38%] -scale-x-100 -rotate-12"
-      />
-      <img
-        width="640"
-        height="254"
-        alt=""
-        src="/lp/gyoreki/fish-0002.webp"
-        srcSet="/lp/gyoreki/m/fish-0002.webp 360w, /lp/gyoreki/fish-0002.webp 640w"
-        sizes="(max-width: 576px) 39vw, 256px"
-        fetchPriority="low"
-        className="absolute top-[73%] left-[57%] w-[39%] -rotate-10"
+        className="absolute top-[69%] left-[60%] w-[35%] rotate-6"
       />
     </div>
   );

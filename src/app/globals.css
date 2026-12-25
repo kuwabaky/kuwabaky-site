@@ -117,14 +117,6 @@
       translate: 0 12px;
     }
   }
-  @keyframes gy-ink {
-    from {
-      filter: grayscale(1) opacity(0.45);
-    }
-    to {
-      filter: grayscale(0) opacity(1);
-    }
-  }
   @keyframes gy-drift {
     from {
       translate: 14% 0;
@@ -175,20 +167,10 @@
 }
 
 /*
- * 魚歴の紹介ページ。スクロールで画面に入った魚に色が付き、海の魚が左へ泳ぐ。
+ * 魚歴の紹介ページ。スクロールに合わせて、海の魚が左へ泳ぐ。
  * スクロールに連動する動きは Tailwind のユーティリティで書けないので、ここに置く。
- * 対応していないブラウザと、動きを減らす設定では、色の付いた止まった絵になる。
+ * 対応していないブラウザと、動きを減らす設定では、止まった絵になる。
  */
-@utility gy-tint {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: gy-ink linear both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 38%;
-    }
-  }
-}
-
 @utility gy-drift {
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {

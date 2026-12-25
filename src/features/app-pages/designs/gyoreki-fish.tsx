@@ -60,13 +60,13 @@ export const fishNames: Record<FishId, string> = {
   "0154": "エゾバフンウニ",
 };
 
-/** 記録の5段階。札の地の色は、アプリの段階の色に合わせる。 */
+/** 記録のレベルと、その点数。札の地の色は、アプリのレベルの色に合わせる。 */
 export const levels = {
-  none: { name: "未経験", bg: "bg-gy-none" },
-  ate: { name: "食べた", bg: "bg-gy-ate" },
-  cooked: { name: "調理した", bg: "bg-gy-silver" },
-  cut: { name: "捌いた", bg: "bg-gy-gold" },
-  caught: { name: "獲った", bg: "bg-gy-rainbow" },
+  none: { name: "未経験", points: 0, bg: "bg-gy-none" },
+  ate: { name: "食べた", points: 1, bg: "bg-gy-ate" },
+  cooked: { name: "調理した", points: 2, bg: "bg-gy-silver" },
+  cut: { name: "捌いた", points: 3, bg: "bg-gy-gold" },
+  caught: { name: "獲った", points: 4, bg: "bg-gy-rainbow" },
 } as const;
 
 export type LevelId = keyof typeof levels;
